@@ -49,6 +49,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.os.LocaleListCompat
 import com.salathabit.core.*
+import java.text.Collator
 import java.time.Duration
 import kotlin.math.abs
 import kotlinx.coroutines.delay
@@ -74,6 +75,8 @@ fun LanguageScreen(fromSettings: Boolean, store: Store, nav: Nav) = Page {
 @Composable
 fun LocationScreen(state: AppState, store: Store, nav: Nav) = Column(Modifier.fillMaxSize().background(Color.White)) {
     val c = LocalContext.current
+    // In the alphabetical order of the language on screen.
+    val cities = remember(c.locale) { CITIES.sortedWith(compareBy(Collator.getInstance(c.locale)) { c.getString(it.title) }) }
     var finding by remember { mutableStateOf(false) }
     var failed by rememberSaveable { mutableStateOf(false) }
     val cancel = remember { CancellationSignal() }
@@ -105,8 +108,8 @@ fun LocationScreen(state: AppState, store: Store, nav: Nav) = Column(Modifier.fi
             if (failed) T(stringResource(R.string.location_fail), Modifier.padding(top = 12.dp), 15, FontWeight.Medium)
             Title(stringResource(R.string.or_city), Modifier.padding(top = 22.dp, bottom = 4.dp), 18)
         }
-        items(CITIES, { it.name }) { city ->
-            Choice(city.name, state.settings.city == city.name) { choose(Place(city.latitude, city.longitude), city.name) }
+        items(cities, { it.name }) { city ->
+            Choice(stringResource(city.title), state.settings.city == city.name, sub = city.country(c.locale)) { choose(Place(city.latitude, city.longitude), city.name) }
         }
     }
 }
@@ -257,8 +260,8 @@ fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
     Band(stringResource(R.string.settings), onBack = nav::back)
     Column(Modifier.padding(horizontal = 24.dp, vertical = 10.dp).navigationBarsPadding()) {
         Setting(stringResource(R.string.language), LANGUAGES.first { it.first == c.languageTag }.second) { nav.go("language") }
-        Setting(stringResource(R.string.location), s.city ?: stringResource(R.string.my_location)) { nav.go("location") }
-        Setting(stringResource(R.string.method), s.method.label) { picking = "method" }
+        Setting(stringResource(R.string.location), stringResource(CITIES.find { it.name == s.city }?.title ?: R.string.my_location)) { nav.go("location") }
+        Setting(stringResource(R.string.method), stringResource(s.method.title)) { picking = "method" }
         Setting(stringResource(R.string.asr_time), stringResource(if (s.hanafiAsr) R.string.asr_hanafi else R.string.asr_standard)) { picking = "asr" }
         Toggle(stringResource(R.string.reminders), stringResource(R.string.reminders_body), s.reminders) { on ->
             if (on && Build.VERSION.SDK_INT >= 33 && !Reminders.canNotify(c)) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -273,7 +276,7 @@ fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
         }
     }
     when (picking) {
-        "method" -> Picker(stringResource(R.string.method), Method.entries, s.method, { it.label }, { picking = null }) { m -> store.updateSettings { it.copy(method = m) } }
+        "method" -> Picker(stringResource(R.string.method), Method.entries, s.method, { c.getString(it.title) }, { picking = null }) { m -> store.updateSettings { it.copy(method = m) } }
         "asr" -> {
             val names = mapOf(false to stringResource(R.string.asr_standard), true to stringResource(R.string.asr_hanafi))
             Picker(stringResource(R.string.asr_time), listOf(false, true), s.hanafiAsr, { names.getValue(it) }, { picking = null }) { h -> store.updateSettings { it.copy(hanafiAsr = h) } }

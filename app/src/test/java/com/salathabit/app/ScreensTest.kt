@@ -173,4 +173,31 @@ class ScreensTest {
     @Test @Config(qualifiers = "ms-w390dp-h844dp-xhdpi") fun welcomeMalay() = welcome("ms", "Seterusnya")
     @Test @Config(qualifiers = "ur-ldrtl-w390dp-h844dp-xhdpi") fun welcomeUrdu() = welcome("ur", "آگے")
     @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun welcomeSmallPhoneLargeText() { RuntimeEnvironment.setFontScale(1.5f); welcome("small", "Next") }
+
+    /** Nothing on these pages may be left in Latin letters for someone reading Arabic or Bengali. */
+    private fun assertNoLatinText(allowed: Set<String> = emptySet()) {
+        val texts = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes()
+            .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }
+        assertTrue(texts.isNotEmpty())
+        assertEquals(emptyList<String>(), texts.filter { t -> t !in allowed && t.any { it in 'a'..'z' || it in 'A'..'Z' } })
+    }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h2400dp-xhdpi") fun locationArabic() { show("location"); shot("60-location-ar"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun settingsArabic() { show("settings"); shot("61-settings-ar"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun timesArabic() { show("times"); shot("62-times-ar"); assertNoLatinText(); compose.onNodeWithText("٢٩", substring = true).assertExists() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun checkInArabic() { show("checkin:$day/ASR", h = 17, m = 30); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun missedArabic() { show("missed:$day/ASR", h = 17, m = 30); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun comeBackArabic() { show("comeback:$day/ASR", h = 17, m = 30); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun makeUpArabic() { show("makeup", behind); shot("63-makeup-ar"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun waitingArabic() { show("waiting", behind); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun qiblaArabic() { show("qibla"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun remindersArabic() { show("reminders"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun prayedArabic() { show("prayed:$day/DHUHR"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun methodsArabic() {
+        show("settings")
+        compose.onNodeWithText(RuntimeEnvironment.getApplication().getString(R.string.method)).performClick()
+        assertNoLatinText()
+    }
+    @Test @Config(qualifiers = "bn-w390dp-h2400dp-xhdpi") fun locationBengali() { show("location"); shot("64-location-bn"); assertNoLatinText() }
+    @Test @Config(qualifiers = "tr-w390dp-h2400dp-xhdpi") fun locationTurkish() { show("location"); shot("65-location-tr") }
 }

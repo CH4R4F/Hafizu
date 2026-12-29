@@ -5,6 +5,7 @@ import android.icu.text.SimpleDateFormat
 import android.text.BidiFormatter
 import android.text.format.DateFormat
 import androidx.annotation.StringRes
+import com.salathabit.core.Method
 import com.salathabit.core.Prayer
 import com.salathabit.core.Reason
 import java.text.NumberFormat
@@ -12,7 +13,6 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import org.json.JSONArray
@@ -51,12 +51,14 @@ fun Context.num(n: Int): String = NumberFormat.getIntegerInstance(locale).apply 
 fun formatTime(context: Context, at: Instant): String =
     BidiFormatter.getInstance(context.locale).unicodeWrap(DateFormat.getTimeFormat(context).format(Date.from(at)))
 
-fun Context.day(date: LocalDate): String =
-    date.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale))
+fun Context.day(date: LocalDate): String = date(date, DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"))
 
-/** Two-letter day names where a language has them. java.time has no such form, so this uses Android's own. */
-fun Context.shortDay(date: LocalDate): String =
-    SimpleDateFormat("EEEEEE", locale).format(Date.from(date.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant()))
+/** Two-letter day names where a language has them. */
+fun Context.shortDay(date: LocalDate): String = date(date, "EEEEEE")
+
+/** Android's own formatter, because java.time lacks two-letter days and the digits of the language. */
+private fun Context.date(date: LocalDate, pattern: String): String =
+    SimpleDateFormat(pattern, locale).format(Date.from(date.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant()))
 
 /** "2 h 8 min left", rounded up so it never says 0 while there is time. */
 fun Context.span(d: Duration, @StringRes hours: Int, @StringRes minutes: Int): String {
@@ -95,24 +97,85 @@ object Quotes {
     fun ofDay(c: Context, date: LocalDate): Quote = all(c).let { it[(date.toEpochDay() % it.size).toInt()] }
 }
 
-class City(val name: String, val latitude: Double, val longitude: Double)
+/** [name] is how a choice is saved, so it never changes. [title] is what people read. */
+class City(val name: String, @get:StringRes val title: Int, private val country: String, val latitude: Double, val longitude: Double) {
+    /** The country in the reader's language, or null where it is disputed. */
+    fun country(locale: Locale): String? = country.ifEmpty { null }?.let { Locale("", it).getDisplayCountry(locale) }
+}
+
+@get:StringRes
+val Method.title get() = when (this) {
+    Method.MWL -> R.string.m_mwl
+    Method.EGYPT -> R.string.m_egypt
+    Method.KARACHI -> R.string.m_karachi
+    Method.MAKKAH -> R.string.m_makkah
+    Method.ISNA -> R.string.m_isna
+    Method.DUBAI -> R.string.m_dubai
+    Method.KUWAIT -> R.string.m_kuwait
+    Method.QATAR -> R.string.m_qatar
+    Method.SINGAPORE -> R.string.m_singapore
+    Method.MOONSIGHTING -> R.string.m_moonsighting
+}
 
 val CITIES = listOf(
-    City("Abu Dhabi", 24.45, 54.38), City("Algiers", 36.75, 3.06), City("Amman", 31.95, 35.93), City("Amsterdam", 52.37, 4.90),
-    City("Ankara", 39.93, 32.86), City("Baghdad", 33.31, 44.37), City("Beirut", 33.89, 35.50), City("Berlin", 52.52, 13.40),
-    City("Birmingham", 52.48, -1.90), City("Brussels", 50.85, 4.35), City("Cairo", 30.04, 31.24), City("Casablanca", 33.57, -7.59),
-    City("Chicago", 41.88, -87.63), City("Dakar", 14.72, -17.47), City("Damascus", 33.51, 36.28), City("Dearborn", 42.32, -83.18),
-    City("Delhi", 28.61, 77.21), City("Dhaka", 23.81, 90.41), City("Doha", 25.29, 51.53), City("Dubai", 25.20, 55.27),
-    City("Gaza", 31.50, 34.47), City("Houston", 29.76, -95.37), City("Hyderabad", 17.39, 78.49), City("Istanbul", 41.01, 28.98),
-    City("Jakarta", -6.21, 106.85), City("Jeddah", 21.49, 39.19), City("Jerusalem", 31.77, 35.21), City("Kabul", 34.56, 69.21),
-    City("Karachi", 24.86, 67.01), City("Khartoum", 15.50, 32.56), City("Kuala Lumpur", 3.14, 101.69), City("Kuwait City", 29.38, 47.98),
-    City("Lagos", 6.52, 3.38), City("Lahore", 31.55, 74.34), City("London", 51.51, -0.13), City("Madinah", 24.47, 39.61),
-    City("Makkah", 21.42, 39.83), City("Manama", 26.23, 50.59), City("Mogadishu", 2.05, 45.32), City("Mumbai", 19.08, 72.88),
-    City("Muscat", 23.59, 58.41), City("Nairobi", -1.29, 36.82), City("New York", 40.71, -74.01), City("Oslo", 59.91, 10.75),
-    City("Paris", 48.86, 2.35), City("Rabat", 34.02, -6.84), City("Riyadh", 24.71, 46.68), City("Sanaa", 15.37, 44.19),
-    City("Sarajevo", 43.86, 18.41), City("Singapore", 1.35, 103.82), City("Stockholm", 59.33, 18.07), City("Surabaya", -7.26, 112.75),
-    City("Sydney", -33.87, 151.21), City("Tashkent", 41.30, 69.24), City("Tehran", 35.69, 51.39), City("Toronto", 43.65, -79.38),
-    City("Tripoli", 32.89, 13.19), City("Tunis", 36.81, 10.18),
+    City("Abu Dhabi", R.string.city_abu_dhabi, "AE", 24.45, 54.38),
+    City("Algiers", R.string.city_algiers, "DZ", 36.75, 3.06),
+    City("Amman", R.string.city_amman, "JO", 31.95, 35.93),
+    City("Amsterdam", R.string.city_amsterdam, "NL", 52.37, 4.90),
+    City("Ankara", R.string.city_ankara, "TR", 39.93, 32.86),
+    City("Baghdad", R.string.city_baghdad, "IQ", 33.31, 44.37),
+    City("Beirut", R.string.city_beirut, "LB", 33.89, 35.50),
+    City("Berlin", R.string.city_berlin, "DE", 52.52, 13.40),
+    City("Birmingham", R.string.city_birmingham, "GB", 52.48, -1.90),
+    City("Brussels", R.string.city_brussels, "BE", 50.85, 4.35),
+    City("Cairo", R.string.city_cairo, "EG", 30.04, 31.24),
+    City("Casablanca", R.string.city_casablanca, "MA", 33.57, -7.59),
+    City("Chicago", R.string.city_chicago, "US", 41.88, -87.63),
+    City("Dakar", R.string.city_dakar, "SN", 14.72, -17.47),
+    City("Damascus", R.string.city_damascus, "SY", 33.51, 36.28),
+    City("Dearborn", R.string.city_dearborn, "US", 42.32, -83.18),
+    City("Delhi", R.string.city_delhi, "IN", 28.61, 77.21),
+    City("Dhaka", R.string.city_dhaka, "BD", 23.81, 90.41),
+    City("Doha", R.string.city_doha, "QA", 25.29, 51.53),
+    City("Dubai", R.string.city_dubai, "AE", 25.20, 55.27),
+    City("Gaza", R.string.city_gaza, "PS", 31.50, 34.47),
+    City("Houston", R.string.city_houston, "US", 29.76, -95.37),
+    City("Hyderabad", R.string.city_hyderabad, "IN", 17.39, 78.49),
+    City("Istanbul", R.string.city_istanbul, "TR", 41.01, 28.98),
+    City("Jakarta", R.string.city_jakarta, "ID", -6.21, 106.85),
+    City("Jeddah", R.string.city_jeddah, "SA", 21.49, 39.19),
+    City("Jerusalem", R.string.city_jerusalem, "", 31.77, 35.21),
+    City("Kabul", R.string.city_kabul, "AF", 34.56, 69.21),
+    City("Karachi", R.string.city_karachi, "PK", 24.86, 67.01),
+    City("Khartoum", R.string.city_khartoum, "SD", 15.50, 32.56),
+    City("Kuala Lumpur", R.string.city_kuala_lumpur, "MY", 3.14, 101.69),
+    City("Kuwait City", R.string.city_kuwait_city, "KW", 29.38, 47.98),
+    City("Lagos", R.string.city_lagos, "NG", 6.52, 3.38),
+    City("Lahore", R.string.city_lahore, "PK", 31.55, 74.34),
+    City("London", R.string.city_london, "GB", 51.51, -0.13),
+    City("Madinah", R.string.city_madinah, "SA", 24.47, 39.61),
+    City("Makkah", R.string.city_makkah, "SA", 21.42, 39.83),
+    City("Manama", R.string.city_manama, "BH", 26.23, 50.59),
+    City("Mogadishu", R.string.city_mogadishu, "SO", 2.05, 45.32),
+    City("Mumbai", R.string.city_mumbai, "IN", 19.08, 72.88),
+    City("Muscat", R.string.city_muscat, "OM", 23.59, 58.41),
+    City("Nairobi", R.string.city_nairobi, "KE", -1.29, 36.82),
+    City("New York", R.string.city_new_york, "US", 40.71, -74.01),
+    City("Oslo", R.string.city_oslo, "NO", 59.91, 10.75),
+    City("Paris", R.string.city_paris, "FR", 48.86, 2.35),
+    City("Rabat", R.string.city_rabat, "MA", 34.02, -6.84),
+    City("Riyadh", R.string.city_riyadh, "SA", 24.71, 46.68),
+    City("Sanaa", R.string.city_sanaa, "YE", 15.37, 44.19),
+    City("Sarajevo", R.string.city_sarajevo, "BA", 43.86, 18.41),
+    City("Singapore", R.string.city_singapore, "SG", 1.35, 103.82),
+    City("Stockholm", R.string.city_stockholm, "SE", 59.33, 18.07),
+    City("Surabaya", R.string.city_surabaya, "ID", -7.26, 112.75),
+    City("Sydney", R.string.city_sydney, "AU", -33.87, 151.21),
+    City("Tashkent", R.string.city_tashkent, "UZ", 41.30, 69.24),
+    City("Tehran", R.string.city_tehran, "IR", 35.69, 51.39),
+    City("Toronto", R.string.city_toronto, "CA", 43.65, -79.38),
+    City("Tripoli", R.string.city_tripoli, "LY", 32.89, 13.19),
+    City("Tunis", R.string.city_tunis, "TN", 36.81, 10.18),
 )
 
 val LANGUAGES = listOf(

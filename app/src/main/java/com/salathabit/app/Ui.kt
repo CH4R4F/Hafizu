@@ -251,14 +251,17 @@ fun Band(title: String, sub: String? = null, onBack: (() -> Unit)? = null, trail
 }
 
 @Composable
-fun Choice(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = Column(modifier) {
+fun Choice(text: String, selected: Boolean, modifier: Modifier = Modifier, sub: String? = null, onClick: () -> Unit) = Column(modifier) {
     val back by animateColorAsState(if (selected) Sage else Sage.copy(alpha = 0f), tween(200), label = "choice")
     Row(
         Modifier.fillMaxWidth().clip(CardShape).background(back)
             .selectable(selected, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        T(text, Modifier.weight(1f), 18, if (selected) FontWeight.SemiBold else FontWeight.Normal)
+        Column(Modifier.weight(1f)) {
+            T(text, size = 18, weight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+            if (sub != null) T(sub, size = 14, color = Muted)
+        }
         if (selected) Star(Mark.ON_TIME, 28.dp, celebrate = true)
     }
     if (!selected) HorizontalDivider(color = Line)

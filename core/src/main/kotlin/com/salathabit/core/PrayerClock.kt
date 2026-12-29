@@ -25,17 +25,17 @@ data class PrayerId(val date: LocalDate, val prayer: Prayer) {
     }
 }
 
-enum class Method(val label: String, internal val adhan: CalculationMethod) {
-    MWL("Muslim World League", CalculationMethod.MUSLIM_WORLD_LEAGUE),
-    EGYPT("Egyptian General Authority", CalculationMethod.EGYPTIAN),
-    KARACHI("University of Karachi", CalculationMethod.KARACHI),
-    MAKKAH("Umm al-Qura, Makkah", CalculationMethod.UMM_AL_QURA),
-    ISNA("ISNA, North America", CalculationMethod.NORTH_AMERICA),
-    DUBAI("Dubai", CalculationMethod.DUBAI),
-    KUWAIT("Kuwait", CalculationMethod.KUWAIT),
-    QATAR("Qatar", CalculationMethod.QATAR),
-    SINGAPORE("Singapore, Malaysia, Indonesia", CalculationMethod.SINGAPORE),
-    MOONSIGHTING("Moonsighting Committee", CalculationMethod.MOON_SIGHTING_COMMITTEE);
+enum class Method(internal val adhan: CalculationMethod) {
+    MWL(CalculationMethod.MUSLIM_WORLD_LEAGUE),
+    EGYPT(CalculationMethod.EGYPTIAN),
+    KARACHI(CalculationMethod.KARACHI),
+    MAKKAH(CalculationMethod.UMM_AL_QURA),
+    ISNA(CalculationMethod.NORTH_AMERICA),
+    DUBAI(CalculationMethod.DUBAI),
+    KUWAIT(CalculationMethod.KUWAIT),
+    QATAR(CalculationMethod.QATAR),
+    SINGAPORE(CalculationMethod.SINGAPORE),
+    MOONSIGHTING(CalculationMethod.MOON_SIGHTING_COMMITTEE);
 
     companion object {
         /** A sensible first guess from the phone's time zone. The user can change it in settings. */
