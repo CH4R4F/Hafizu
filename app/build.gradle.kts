@@ -13,8 +13,8 @@ android {
         applicationId = "com.salathabit.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.4.0"
+        versionCode = 8
+        versionName = "1.0.0"
     }
 
     signingConfigs {
@@ -26,6 +26,19 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // The private release key never enters the repository. See docs/RELEASING.md.
+        System.getenv("HAFIZU_KEYSTORE")?.takeIf { it.isNotBlank() }?.let { path ->
+            create("release") {
+                storeFile = file(path)
+                storePassword = System.getenv("HAFIZU_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("HAFIZU_KEY_ALIAS")
+                keyPassword = System.getenv("HAFIZU_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release { signingConfig = signingConfigs.findByName("release") }
     }
 
     buildFeatures { compose = true }

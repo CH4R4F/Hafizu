@@ -1,0 +1,26 @@
+# Changelog
+
+Every version of Hafizu, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-29
+
+The first open source release.
+
+### Added
+
+- Record each prayer with one tap, with a streak that never resets. Missed prayers wait to be made up, one at a time.
+- The adhan at prayer time, over the lock screen, with eight recordings, a separate one for Fajr, or your own audio file.
+- For each prayer: adhan, notification or nothing. A reminder 30 minutes before a prayer ends.
+- Prayer times for 58 cities or your location, with several calculation methods, and a qibla compass.
+- Ayat and hadith in Arabic, with translations and sources.
+- English, Arabic, Urdu, Turkish, French, Indonesian, Malay and Bengali.
+- Works offline, with no account, ads or analytics.
+- Project files for contributors, automatic releases, and the Google Play listing.
+
+Versions 0.1 to 0.4 were test builds made before the first release.
+
+[Unreleased]: https://github.com/CH4R4F/Hafizu/compare/v1.0.0...develop
+[1.0.0]: https://github.com/CH4R4F/Hafizu/releases/tag/v1.0.0
