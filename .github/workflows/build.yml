@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: A pull request into main must be a new, described version
         if: github.base_ref == 'main'
         env:
@@ -27,13 +27,19 @@ jobs:
             echo "::error::v$version is already released. Raise versionName and versionCode."
             exit 1
           fi
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
+      - uses: actions/cache@v5
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('scripts/fetch-test-files.sh') }}
+      - name: Get the Android files the tests need
+        run: sh scripts/fetch-test-files.sh
       - run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: success()
         with:
           name: hafizu-debug-apk
