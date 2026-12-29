@@ -67,7 +67,7 @@ fun LanguageScreen(fromSettings: Boolean, store: Store, nav: Nav) = Page {
     Spacer(Modifier.weight(1f))
     Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 20.dp).navigationBarsPadding()) {
         T(stringResource(R.string.arabic_note), Modifier.padding(bottom = 14.dp), 14, color = Muted)
-        MainButton(stringResource(if (fromSettings) R.string.done else R.string.continue_)) { if (fromSettings) nav.back() else nav.go("location") }
+        MainButton(stringResource(if (fromSettings) R.string.done else R.string.continue_)) { if (fromSettings) nav.back() else nav.go("welcome") }
     }
 }
 
@@ -268,6 +268,9 @@ fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
             c.startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, c.packageName))
         }
         Toggle(stringResource(R.string.pause), stringResource(R.string.pause_body), state.log.isPaused) { store.setPaused(it) }
+        Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { nav.go("welcome") }.heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
+            T(stringResource(R.string.how_it_works), size = 17, weight = FontWeight.SemiBold)
+        }
     }
     when (picking) {
         "method" -> Picker(stringResource(R.string.method), Method.entries, s.method, { it.label }, { picking = null }) { m -> store.updateSettings { it.copy(method = m) } }

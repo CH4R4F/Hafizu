@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Hafizu</string>
     <string name="fajr">Subuh</string>
     <string name="dhuhr">Zuhur</string>
     <string name="asr">Asar</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">Saya lupa</string>
     <string name="r_not_felt">Sedang tidak bersemangat</string>
     <string name="make_up_x">Qada %1$s</string>
+    <string name="skip_question">Lewati pertanyaan ini</string>
     <string name="safe_title">Rangkaianmu aman</string>
     <string name="safe_body">Ia menunggumu. Qada %1$s lalu lanjutkan.</string>
     <string name="next_order">Berikutnya, sesuai urutan</string>
@@ -114,6 +116,15 @@
     <string name="back">Kembali</string>
     <string name="close">Tutup</string>
     <string name="load_failed">Data salat tersimpan tidak terbaca. Berkasnya tetap aman di ponsel ini.</string>
+    <string name="welcome">Selamat datang di Hafizu</string>
+    <string name="name_meaning">Namanya adalah kata pertama ayat ini. Artinya “peliharalah”: jaga salatmu, hari demi hari.</string>
+    <string name="intro_tap">Satu ketukan setelah salat</string>
+    <string name="intro_tap_body">Tidak perlu merencanakan apa pun. Setiap bintang menunjukkan keadaan satu salat.</string>
+    <string name="intro_safe">Rangkaianmu tidak pernah kembali ke nol</string>
+    <string name="intro_safe_body">Salat yang terlewat menunggumu. Qada, dan rangkaianmu terus bertambah.</string>
+    <string name="next_page">Berikutnya</string>
+    <string name="skip">Lewati</string>
+    <string name="how_it_works">Cara kerja Hafizu</string>
     <plurals name="streak">
         <item quantity="other">%1$s salat dalam rangkaianmu</item>
     </plurals>

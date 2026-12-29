@@ -67,7 +67,7 @@ class Store(private val context: Context) {
         return try {
             AppState(settings, PrayerLog.decode(file.readFully().decodeToString()))
         } catch (e: Exception) {
-            Log.e("Salat", "Could not read the prayer log", e)
+            Log.e("Hafizu", "Could not read the prayer log", e)
             // Never overwrite what we could not read.
             file.baseFile.copyTo(File(context.filesDir, "prayers-${System.currentTimeMillis()}.damaged"))
             AppState(settings, fresh, loadFailed = true)

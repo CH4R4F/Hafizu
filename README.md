@@ -1,4 +1,6 @@
-# Salat
+# Hafizu
+
+*Hafizu* (حافظوا) is the first word of Quran 2:238: “Guard the prayers”.
 
 An Android app that helps Muslims build and keep the habit of salat.
 
@@ -13,7 +15,7 @@ An Android app that helps Muslims build and keep the habit of salat.
 
 ## Try it
 
-Every push to `main` builds an APK. Open **Actions**, choose the latest **Build** run and download `salat-debug-apk`.
+Every push to `main` builds an APK. Open **Actions**, choose the latest **Build** run and download `hafizu-debug-apk`.
 
 ## Build it
 

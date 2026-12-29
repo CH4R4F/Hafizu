@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">حافظوا</string>
     <string name="fajr">فجر</string>
     <string name="dhuhr">ظہر</string>
     <string name="asr">عصر</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">بھول</string>
     <string name="r_not_felt">دل نہیں چاہا</string>
     <string name="make_up_x">%1$s کی قضا کریں</string>
+    <string name="skip_question">یہ سوال چھوڑیں</string>
     <string name="safe_title">آپ کا تسلسل محفوظ ہے</string>
     <string name="safe_body">یہ آپ کا منتظر ہے۔ %1$s کی قضا کریں اور آگے بڑھیں۔</string>
     <string name="next_order">اب، اس ترتیب سے</string>
@@ -114,6 +116,15 @@
     <string name="back">واپس</string>
     <string name="close">بند کریں</string>
     <string name="load_failed">محفوظ نمازیں پڑھی نہیں جا سکیں۔ فائل اسی فون میں محفوظ ہے۔</string>
+    <string name="welcome">حافظوا میں خوش آمدید</string>
+    <string name="name_meaning">یہ نام اس آیت کا پہلا لفظ ہے۔ مطلب ہے ”حفاظت کرو“: روز بروز اپنی نمازوں کی حفاظت۔</string>
+    <string name="intro_tap">نماز کے بعد بس ایک ٹیپ</string>
+    <string name="intro_tap_body">کوئی منصوبہ بندی نہیں۔ ہر ستارہ ایک نماز کا حال بتاتا ہے۔</string>
+    <string name="intro_safe">آپ کا تسلسل کبھی صفر نہیں ہوتا</string>
+    <string name="intro_safe_body">چھوٹی ہوئی نماز آپ کا انتظار کرتی ہے۔ قضا پڑھیں اور تسلسل بڑھتا رہے گا۔</string>
+    <string name="next_page">آگے</string>
+    <string name="skip">چھوڑیں</string>
+    <string name="how_it_works">حافظوا کیسے کام کرتی ہے</string>
     <plurals name="streak">
         <item quantity="one">آپ کے تسلسل میں %1$s نماز</item>
         <item quantity="other">آپ کے تسلسل میں %1$s نمازیں</item>

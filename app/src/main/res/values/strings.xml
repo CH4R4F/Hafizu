@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Salat</string>
+    <string name="app_name">Hafizu</string>
     <string name="fajr">Fajr</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="asr">Asr</string>
@@ -46,6 +46,7 @@
     <string name="r_forgot">I forgot</string>
     <string name="r_not_felt">I didn’t feel like it</string>
     <string name="make_up_x">Make up %1$s</string>
+    <string name="skip_question">Skip this question</string>
     <string name="safe_title">Your streak is safe</string>
     <string name="safe_body">It is waiting for you. Make up %1$s and carry on.</string>
     <string name="next_order">Next, in this order</string>
@@ -115,6 +116,15 @@
     <string name="back">Back</string>
     <string name="close">Close</string>
     <string name="load_failed">Your saved prayers could not be read. The file is kept safe on this phone.</string>
+    <string name="welcome">Welcome to Hafizu</string>
+    <string name="name_meaning">The name is the first word of this ayah. It means “guard”: keep your prayers, day after day.</string>
+    <string name="intro_tap">One tap after you pray</string>
+    <string name="intro_tap_body">There is nothing to plan. Each star shows how a prayer went.</string>
+    <string name="intro_safe">Your streak never resets</string>
+    <string name="intro_safe_body">A missed prayer waits for you. Make it up, and your streak keeps growing.</string>
+    <string name="next_page">Next</string>
+    <string name="skip">Skip</string>
+    <string name="how_it_works">How Hafizu works</string>
     <plurals name="streak">
         <item quantity="one">%1$s prayer in your streak</item>
         <item quantity="other">%1$s prayers in your streak</item>

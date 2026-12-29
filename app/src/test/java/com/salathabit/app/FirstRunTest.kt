@@ -61,6 +61,12 @@ class FirstRunTest {
 
     private fun setUpApp() {
         compose.onNodeWithText("Continue").performScrollTo().performClick()
+        compose.onNodeWithText("Welcome to Hafizu").assertIsDisplayed()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("One tap after you pray").assertIsDisplayed()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Your streak never resets").assertIsDisplayed()
+        compose.onNodeWithText("Continue").performClick()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Cairo"))
         compose.onNodeWithText("Cairo").performClick()
         compose.onNodeWithText("Turn on reminders").performScrollTo().performClick()
@@ -107,6 +113,14 @@ class FirstRunTest {
         app.store.setLanguage("tr")
         fireAlarm()
         assertTrue(notifications().single().extras.getString("android.title")!!.contains("İkindi"))
+    }
+
+    @Test fun theIntroductionCanBeSkippedAndBackReturnsToTheLanguage() {
+        compose.onNodeWithText("Continue").performScrollTo().performClick()
+        compose.onNodeWithText("Skip").performClick()
+        compose.onNodeWithText("Where are you?").assertIsDisplayed()
+        repeat(2) { compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; compose.waitForIdle() }
+        compose.onNodeWithText("Choose your language").assertIsDisplayed()
     }
 
     @Test fun restartingThePhoneSetsTheAlarmAgain() {

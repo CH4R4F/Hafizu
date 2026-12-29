@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Hafizu</string>
     <string name="fajr">Subuh</string>
     <string name="dhuhr">Zohor</string>
     <string name="asr">Asar</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">Saya terlupa</string>
     <string name="r_not_felt">Tidak bersemangat</string>
     <string name="make_up_x">Qada %1$s</string>
+    <string name="skip_question">Langkau soalan ini</string>
     <string name="safe_title">Rentetan anda selamat</string>
     <string name="safe_body">Ia menunggu anda. Qada %1$s dan teruskan.</string>
     <string name="next_order">Seterusnya, mengikut turutan</string>
@@ -114,6 +116,15 @@
     <string name="back">Kembali</string>
     <string name="close">Tutup</string>
     <string name="load_failed">Rekod solat tidak dapat dibaca. Fail masih selamat dalam telefon ini.</string>
+    <string name="welcome">Selamat datang ke Hafizu</string>
+    <string name="name_meaning">Namanya ialah perkataan pertama ayat ini. Maksudnya “peliharalah”: jaga solat anda, hari demi hari.</string>
+    <string name="intro_tap">Satu ketikan selepas solat</string>
+    <string name="intro_tap_body">Tiada apa perlu dirancang. Setiap bintang menunjukkan keadaan satu solat.</string>
+    <string name="intro_safe">Rentetan anda tidak pernah kembali ke sifar</string>
+    <string name="intro_safe_body">Solat yang terlepas menunggu anda. Qada, dan rentetan anda terus bertambah.</string>
+    <string name="next_page">Seterusnya</string>
+    <string name="skip">Langkau</string>
+    <string name="how_it_works">Cara Hafizu berfungsi</string>
     <plurals name="streak">
         <item quantity="other">%1$s solat dalam rentetan anda</item>
     </plurals>

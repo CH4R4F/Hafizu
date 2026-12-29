@@ -161,4 +161,16 @@ class ScreensTest {
         shot("41-page-4")
         compose.onNodeWithText("I prayed Asr").assertDoesNotExist()
     }
+
+    private fun welcome(name: String, next: String) {
+        show("welcome")
+        shot("50-welcome-$name-1")
+        for (n in 2..3) { compose.onNodeWithText(next).performClick(); compose.waitForIdle(); compose.mainClock.advanceTimeBy(3000); shot("50-welcome-$name-$n") }
+    }
+
+    @Test fun welcomeEnglish() = welcome("en", "Next")
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun welcomeArabic() = welcome("ar", "التالي")
+    @Test @Config(qualifiers = "ms-w390dp-h844dp-xhdpi") fun welcomeMalay() = welcome("ms", "Seterusnya")
+    @Test @Config(qualifiers = "ur-ldrtl-w390dp-h844dp-xhdpi") fun welcomeUrdu() = welcome("ur", "آگے")
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun welcomeSmallPhoneLargeText() { RuntimeEnvironment.setFontScale(1.5f); welcome("small", "Next") }
 }

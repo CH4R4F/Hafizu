@@ -4,5 +4,5 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "salat-habit"
+rootProject.name = "hafizu"
 include(":core", ":app")

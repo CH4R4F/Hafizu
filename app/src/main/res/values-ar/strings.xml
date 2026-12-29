@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">حافظوا</string>
     <string name="fajr">الفجر</string>
     <string name="dhuhr">الظهر</string>
     <string name="asr">العصر</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">النسيان</string>
     <string name="r_not_felt">لم أجد الهمّة</string>
     <string name="make_up_x">اقضِ %1$s</string>
+    <string name="skip_question">تخطَّ السؤال</string>
     <string name="safe_title">تتابعك محفوظ</string>
     <string name="safe_body">إنه ينتظرك. اقضِ %1$s وواصل.</string>
     <string name="next_order">التالي، بهذا الترتيب</string>
@@ -114,6 +116,15 @@
     <string name="back">رجوع</string>
     <string name="close">إغلاق</string>
     <string name="load_failed">تعذّرت قراءة صلواتك المحفوظة. الملف محفوظ على هاتفك.</string>
+    <string name="welcome">مرحبًا بك في حافظوا</string>
+    <string name="name_meaning">الاسم أول كلمة في هذه الآية: حافظوا على صلواتكم، يومًا بعد يوم.</string>
+    <string name="intro_tap">لمسة واحدة بعد الصلاة</string>
+    <string name="intro_tap_body">لا شيء تخطط له. كل نجمة تبيّن حال صلاة.</string>
+    <string name="intro_safe">تتابعك لا يعود إلى الصفر</string>
+    <string name="intro_safe_body">الصلاة الفائتة تنتظرك. اقضها ويستمر تتابعك في الزيادة.</string>
+    <string name="next_page">التالي</string>
+    <string name="skip">تخطٍّ</string>
+    <string name="how_it_works">كيف يعمل حافظوا</string>
     <plurals name="streak">
         <item quantity="zero">لا صلوات في تتابعك بعد</item>
         <item quantity="one">صلاة واحدة في تتابعك</item>

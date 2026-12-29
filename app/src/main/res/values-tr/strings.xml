@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Hafizu</string>
     <string name="fajr">Sabah</string>
     <string name="dhuhr">Öğle</string>
     <string name="asr">İkindi</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">Unuttum</string>
     <string name="r_not_felt">İçimden gelmedi</string>
     <string name="make_up_x">%1$s kazasını kıl</string>
+    <string name="skip_question">Bu soruyu geç</string>
     <string name="safe_title">Serin güvende</string>
     <string name="safe_body">Seni bekliyor. %1$s kazasını kıl ve devam et.</string>
     <string name="next_order">Şimdi, bu sırayla</string>
@@ -114,6 +116,15 @@
     <string name="back">Geri</string>
     <string name="close">Kapat</string>
     <string name="load_failed">Kayıtlı namazların okunamadı. Dosya telefonunda duruyor.</string>
+    <string name="welcome">Hafizu’ya hoş geldin</string>
+    <string name="name_meaning">Adını bu ayetin ilk kelimesinden alır. Anlamı “koruyun”: namazlarını her gün korumak.</string>
+    <string name="intro_tap">Namazdan sonra tek dokunuş</string>
+    <string name="intro_tap_body">Plan yapman gerekmez. Her yıldız bir namazın durumunu gösterir.</string>
+    <string name="intro_safe">Serin asla sıfırlanmaz</string>
+    <string name="intro_safe_body">Kaçan namaz seni bekler. Kaza et, serin büyümeye devam etsin.</string>
+    <string name="next_page">İleri</string>
+    <string name="skip">Geç</string>
+    <string name="how_it_works">Hafizu nasıl çalışır</string>
     <plurals name="streak">
         <item quantity="one">Serinde %1$s namaz</item>
         <item quantity="other">Serinde %1$s namaz</item>

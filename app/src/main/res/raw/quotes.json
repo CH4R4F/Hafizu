@@ -1,6 +1,20 @@
 [
  {
   "kind": "quran",
+  "ref": "2:238",
+  "ar": "حَٰفِظُواْ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلۡوُسۡطَىٰ",
+  "tr": {
+   "en": "Maintain with care the obligatory prayers and in particular the middle prayer.",
+   "ur": "اپنی نمازوں کی نگہداشت رکھو، خصوصاً ایسی نماز کی جو محاسن صلوٰۃ کی جامع ہو۔",
+   "tr": "Namazlara ve orta namaza devam edin.",
+   "fr": "Soyez assidus aux Salâts et surtout la Salât médiane.",
+   "id": "Peliharalah semua salat dan salat wusṭa.",
+   "ms": "Peliharalah kamu (kerjakanlah dengan tetap dan sempurna pada waktunya) segala sembahyang fardu, khasnya sembahyang Wusta (sembahyang Asar).",
+   "bn": "সমস্ত নামাযের প্রতি যত্নবান হও, বিশেষ করে মধ্যবর্তী নামাযের ব্যাপারে।"
+  }
+ },
+ {
+  "kind": "quran",
   "ref": "2:45",
   "ar": "وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِ",
   "tr": {

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">হাফিজু</string>
     <string name="fajr">ফজর</string>
     <string name="dhuhr">যোহর</string>
     <string name="asr">আসর</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">ভুলে গিয়েছিলাম</string>
     <string name="r_not_felt">ইচ্ছা হয়নি</string>
     <string name="make_up_x">%1$s কাযা করুন</string>
+    <string name="skip_question">এই প্রশ্ন বাদ দিন</string>
     <string name="safe_title">আপনার ধারা নিরাপদ</string>
     <string name="safe_body">এটি আপনার অপেক্ষায়। %1$s কাযা করে এগিয়ে যান।</string>
     <string name="next_order">এরপর, এই ক্রমে</string>
@@ -114,6 +116,15 @@
     <string name="back">পেছনে</string>
     <string name="close">বন্ধ করুন</string>
     <string name="load_failed">সংরক্ষিত নামাজের তথ্য পড়া যায়নি। ফাইলটি ফোনেই আছে।</string>
+    <string name="welcome">হাফিজু-তে স্বাগতম</string>
+    <string name="name_meaning">নামটি এই আয়াতের প্রথম শব্দ। অর্থ “যত্নবান হও”: প্রতিদিন আপনার নামাজের যত্ন নিন।</string>
+    <string name="intro_tap">নামাজের পর একটি ট্যাপ</string>
+    <string name="intro_tap_body">কিছু পরিকল্পনা করতে হবে না। প্রতিটি তারা একটি নামাজের অবস্থা দেখায়।</string>
+    <string name="intro_safe">আপনার ধারা কখনো শূন্যে ফেরে না</string>
+    <string name="intro_safe_body">ছুটে যাওয়া নামাজ আপনার অপেক্ষায় থাকে। কাযা করুন, আপনার ধারা বাড়তে থাকবে।</string>
+    <string name="next_page">পরবর্তী</string>
+    <string name="skip">এড়িয়ে যান</string>
+    <string name="how_it_works">হাফিজু কীভাবে কাজ করে</string>
     <plurals name="streak">
         <item quantity="one">আপনার ধারায় %1$sটি নামাজ</item>
         <item quantity="other">আপনার ধারায় %1$sটি নামাজ</item>

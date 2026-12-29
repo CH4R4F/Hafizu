@@ -55,6 +55,7 @@ fun Screen(route: String, nav: Nav, store: Store, state: AppState, tracker: Trac
     val name = route.substringBefore(":")
     when {
         name == "language" -> LanguageScreen(state.settings.onboarded, store, nav)
+        name == "welcome" -> WelcomeScreen(state.settings.onboarded, nav)
         name == "location" || tracker == null -> LocationScreen(state, store, nav)
         name == "reminders" -> RemindersScreen(store, nav)
         name == "today" -> TodayScreen(state, tracker, store, nav)

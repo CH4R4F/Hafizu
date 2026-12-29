@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Hafizu</string>
     <string name="fajr">Fajr</string>
     <string name="dhuhr">Dhohr</string>
     <string name="asr">Asr</string>
@@ -45,6 +46,7 @@
     <string name="r_forgot">J’ai oublié</string>
     <string name="r_not_felt">Je n’en avais pas envie</string>
     <string name="make_up_x">Rattraper %1$s</string>
+    <string name="skip_question">Passer cette question</string>
     <string name="safe_title">Votre série est intacte</string>
     <string name="safe_body">Elle vous attend. Rattrapez %1$s et continuez.</string>
     <string name="next_order">Ensuite, dans cet ordre</string>
@@ -114,6 +116,15 @@
     <string name="back">Retour</string>
     <string name="close">Fermer</string>
     <string name="load_failed">Vos prières enregistrées sont illisibles. Le fichier est conservé sur ce téléphone.</string>
+    <string name="welcome">Bienvenue sur Hafizu</string>
+    <string name="name_meaning">Le nom est le premier mot de ce verset. Il signifie « préservez » : gardez vos prières, jour après jour.</string>
+    <string name="intro_tap">Un geste après la prière</string>
+    <string name="intro_tap_body">Rien à planifier. Chaque étoile montre où en est une prière.</string>
+    <string name="intro_safe">Votre série ne repart jamais à zéro</string>
+    <string name="intro_safe_body">Une prière manquée vous attend. Rattrapez-la et votre série continue de grandir.</string>
+    <string name="next_page">Suivant</string>
+    <string name="skip">Passer</string>
+    <string name="how_it_works">Comment fonctionne Hafizu</string>
     <plurals name="streak">
         <item quantity="one">%1$s prière dans votre série</item>
         <item quantity="many">%1$s prières dans votre série</item>

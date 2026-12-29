@@ -50,8 +50,8 @@ fun <S> Swap(state: S, modifier: Modifier = Modifier, content: @Composable (S) -
 
 /** The streak number: the old one lifts away and the new one rises into its place. */
 @Composable
-fun CountUp(to: Int, content: @Composable (Int) -> Unit) {
-    var n by remember { mutableIntStateOf((to - 1).coerceAtLeast(0)) }
+fun CountUp(to: Int, from: Int = (to - 1).coerceAtLeast(0), content: @Composable (Int) -> Unit) {
+    var n by remember { mutableIntStateOf(from) }
     LaunchedEffect(to) { n = to }
     AnimatedContent(
         n, label = "count",
