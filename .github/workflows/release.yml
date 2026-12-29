@@ -17,7 +17,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Read the version
         id: version
         run: |
@@ -29,13 +29,21 @@ jobs:
             echo "new=true" >> "$GITHUB_OUTPUT"
             sh scripts/release-notes.sh "$version" > "$RUNNER_TEMP/notes.md"
           fi
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         if: steps.version.outputs.new
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         if: steps.version.outputs.new
+      - uses: actions/cache@v5
+        if: steps.version.outputs.new
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('scripts/fetch-test-files.sh') }}
+      - name: Get the Android files the tests need
+        if: steps.version.outputs.new
+        run: sh scripts/fetch-test-files.sh
       - name: Test
         if: steps.version.outputs.new
         run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug
