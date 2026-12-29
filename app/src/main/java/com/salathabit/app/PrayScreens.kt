@@ -65,7 +65,7 @@ fun TodayScreen(state: AppState, t: Tracker, store: Store, nav: Nav) = TabPage("
     val window = t.clock.window(shown)
     val left = Duration.between(t.now, window.end)
     val remaining = if (t.open != null) left.toMillis().toFloat() / Duration.between(window.start, window.end).toMillis() else 0f
-    Box(Modifier.fillMaxWidth().background(Green).lattice().arch(262.dp, 48.dp, 150.dp, remaining)) {
+    Box(Modifier.fillMaxWidth().background(Green).lattice().arch(262.dp, 48.dp, 150.dp, grow(remaining))) {
         IconAction(R.drawable.ic_settings, stringResource(R.string.settings), Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp)) { nav.go("settings") }
         Column(Modifier.fillMaxWidth().heightIn(min = 350.dp).padding(start = 64.dp, end = 64.dp, top = 112.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (t.open == null) T(stringResource(R.string.next_prayer), size = 15, color = OnGreenSoft)
@@ -149,19 +149,20 @@ fun PrayedScreen(id: PrayerId, t: Tracker, nav: Nav) = Page(Green) {
             Modifier.fillMaxWidth().heightIn(min = 400.dp).weight(1f).arch(290.dp, 20.dp, 170.dp, bottom = 20.dp).padding(start = 40.dp, end = 40.dp, top = 92.dp, bottom = 40.dp),
             Arrangement.Center, Alignment.CenterHorizontally,
         ) {
-            Star(Mark.WHITE, 52.dp)
+            Star(Mark.WHITE, 52.dp, celebrate = true)
             val name = stringResource(id.prayer.title)
             val madeUp = t.log.entries[id]?.status == Status.MADE_UP
             T(stringResource(if (madeUp) R.string.prayed_made_up else R.string.prayed_on_time, name), Modifier.padding(top = 12.dp), 17, color = Color.White, align = TextAlign.Center)
-            T(c.num(streak), Modifier.padding(top = 6.dp).semantics { contentDescription = "" }, if (streak < 1000) 96 else 72, FontWeight.SemiBold, Color.White, line = 1.1f)
+            CountUp(streak) { n ->
+                T(c.num(n), Modifier.padding(top = 6.dp).semantics { contentDescription = "" }, if (streak < 1000) 96 else 72, FontWeight.SemiBold, Color.White, line = 1.1f)
+            }
             T(streakText(streak), size = 19, weight = FontWeight.SemiBold, color = Color.White, align = TextAlign.Center)
             T(stringResource(R.string.more_to_goal, c.num(goal - streak), c.num(goal)), Modifier.padding(top = 4.dp), 15, color = OnGreenSoft, align = TextAlign.Center)
         }
         Column(Modifier.clip(RoundedCornerShape(20.dp)).background(Color.White).padding(horizontal = 16.dp)) {
-            val quote = quotes[shown]
-            QuoteText(quote, Modifier.padding(top = 10.dp), arabicSize = 22, size = 16)
+            Swap(shown) { QuoteText(quotes[it], Modifier.padding(top = 10.dp), arabicSize = 22, size = 16) }
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                QuietButton(stringResource(R.string.share)) { share(c, quote) }
+                QuietButton(stringResource(R.string.share)) { share(c, quotes[shown]) }
                 QuietButton(stringResource(R.string.show_another)) { shown = (shown + 1) % quotes.size }
             }
         }
@@ -285,19 +286,23 @@ fun MakeUpScreen(t: Tracker, store: Store, nav: Nav) = Page(Green) {
     val done = t.log.madeUp
     val progress = done.toFloat() / (done + t.waiting.size).coerceAtLeast(1)
     Column(
-        Modifier.weight(1f).fillMaxWidth().lattice().statusBarsPadding().heightIn(min = 390.dp).arch(290.dp, 16.dp, 170.dp, progress)
+        Modifier.weight(1f).fillMaxWidth().lattice().statusBarsPadding().heightIn(min = 390.dp).arch(290.dp, 16.dp, 170.dp, grow(progress))
             .padding(start = 60.dp, end = 60.dp, top = 90.dp, bottom = 40.dp),
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
-        if (first != null) {
-            T(stringResource(R.string.next_to_make_up), Modifier.padding(bottom = 6.dp), 16, color = OnGreenSoft, align = TextAlign.Center)
-            PrayerName(first.prayer)
-            T(c.day(first.date), Modifier.padding(top = 6.dp), 17, color = Color.White, align = TextAlign.Center)
-            T(stringResource(R.string.just_this), Modifier.padding(top = 20.dp), 16, FontWeight.Medium, Color.White, TextAlign.Center)
-        } else {
-            Star(Mark.WHITE, 64.dp, Modifier.padding(top = 20.dp))
-            Title(stringResource(R.string.all_clear), Modifier.padding(top = 16.dp), 26, Color.White, TextAlign.Center)
-            T(stringResource(R.string.all_clear_body), Modifier.padding(top = 6.dp), 16, color = OnGreenSoft, align = TextAlign.Center)
+        Swap(first) { id ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (id != null) {
+                    T(stringResource(R.string.next_to_make_up), Modifier.padding(bottom = 6.dp), 16, color = OnGreenSoft, align = TextAlign.Center)
+                    PrayerName(id.prayer)
+                    T(c.day(id.date), Modifier.padding(top = 6.dp), 17, color = Color.White, align = TextAlign.Center)
+                    T(stringResource(R.string.just_this), Modifier.padding(top = 20.dp), 16, FontWeight.Medium, Color.White, TextAlign.Center)
+                } else {
+                    Star(Mark.WHITE, 64.dp, Modifier.padding(top = 20.dp), celebrate = true)
+                    Title(stringResource(R.string.all_clear), Modifier.padding(top = 16.dp), 26, Color.White, TextAlign.Center)
+                    T(stringResource(R.string.all_clear_body), Modifier.padding(top = 6.dp), 16, color = OnGreenSoft, align = TextAlign.Center)
+                }
+            }
         }
     }
     Column(

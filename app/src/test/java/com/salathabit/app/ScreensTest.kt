@@ -137,4 +137,28 @@ class ScreensTest {
             if (tag == "ar") assertNull(text) else assertTrue(!text.isNullOrBlank())
         }
     }
+
+    /** Stops the clock part-way to look at the motion, then checks where it comes to rest. */
+    @Test fun prayedMotion() {
+        compose.mainClock.autoAdvance = false
+        show("prayed:$day/ASR", sample().mark(PrayerId(day, Prayer.ASR), Status.ON_TIME))
+        for (n in 1..5) { compose.mainClock.advanceTimeBy(if (n == 1) 100 else 130); shot("40-prayed-$n") }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onNodeWithText("67").assertExists()
+        compose.onNodeWithText("66").assertDoesNotExist()
+    }
+
+    @Test fun pageMotion() {
+        var stack by mutableStateOf(listOf("today"))
+        compose.setContent { SalatTheme { PageMotion(stack) { Screen(it, Nav({ stack }, { s -> stack = s }), store, AppState(settings, sample()), Tracker(clock, sample(), at(15))) } } }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        stack = listOf("today", "settings")
+        for (n in 1..3) { compose.mainClock.advanceTimeBy(80); shot("41-page-$n") }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        shot("41-page-4")
+        compose.onNodeWithText("I prayed Asr").assertDoesNotExist()
+    }
 }

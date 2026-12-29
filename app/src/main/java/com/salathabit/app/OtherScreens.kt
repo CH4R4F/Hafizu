@@ -242,8 +242,9 @@ fun StreakScreen(t: Tracker, nav: Nav) = TabPage("streak", nav) {
 @Composable
 private fun Bar(part: Float, color: Color, track: Color, height: Int, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(50)
+    val filled by grow(part.coerceIn(0f, 1f))
     Box(modifier.fillMaxWidth().height(height.dp).clip(shape).background(track)) {
-        Box(Modifier.fillMaxWidth(part.coerceIn(0f, 1f)).fillMaxHeight().clip(shape).background(color))
+        Box(Modifier.fillMaxWidth(filled).fillMaxHeight().clip(shape).background(color))
     }
 }
 

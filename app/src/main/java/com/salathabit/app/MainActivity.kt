@@ -47,7 +47,7 @@ fun App() {
     val tracker = remember(state, now) { store.tracker(state, now) }
     LaunchedEffect(Unit) { Reminders.schedule(context) }
     BackHandler(stack.size > 1) { nav.back() }
-    Screen(stack.last(), nav, store, state, tracker)
+    PageMotion(stack) { Screen(it, nav, store, state, tracker) }
 }
 
 @Composable

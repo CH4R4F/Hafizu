@@ -1,6 +1,8 @@
 package com.salathabit.app
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -10,6 +12,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -21,6 +27,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -109,7 +116,7 @@ fun Modifier.lattice(alpha: Float = 0.16f): Modifier = clipToBounds().drawWithCa
 }
 
 /** The arch outline doubles as a clock: [remaining] of it, from 0 to 1, is drawn in brass. */
-fun Modifier.arch(width: Dp, top: Dp, spring: Dp, remaining: Float? = null, bottom: Dp = 0.dp): Modifier = drawBehind {
+fun Modifier.arch(width: Dp, top: Dp, spring: Dp, remaining: State<Float>? = null, bottom: Dp = 0.dp): Modifier = drawBehind {
     val w = width.toPx().coerceAtMost(size.width - 32.dp.toPx())
     val left = (size.width - w) / 2
     val right = left + w
@@ -132,7 +139,7 @@ fun Modifier.arch(width: Dp, top: Dp, spring: Dp, remaining: Float? = null, bott
         drawPath(outline, Brass.copy(alpha = .3f), style = stroke)
         val measure = PathMeasure().apply { setPath(outline, false) }
         val part = Path()
-        measure.getSegment(0f, measure.length * remaining.coerceIn(0f, 1f), part, true)
+        measure.getSegment(0f, measure.length * remaining.value.coerceIn(0f, 1f), part, true)
         drawPath(part, Brass, style = stroke)
     }
 }
@@ -157,29 +164,45 @@ fun Cell.label() = when (this) {
     Cell.UNTRACKED -> R.string.st_untracked
 }
 
+private val Mark.done get() = this == Mark.ON_TIME || this == Mark.MADE_UP || this == Mark.WHITE
+
+/** Fills with colour and draws its tick when its mark changes, or as it appears when [celebrate] is set. */
 @Composable
-fun Star(mark: Mark, size: Dp, modifier: Modifier = Modifier, tick: Boolean = true, label: String? = null) {
+fun Star(mark: Mark, size: Dp, modifier: Modifier = Modifier, tick: Boolean = true, label: String? = null, celebrate: Boolean = false) {
+    val (toFill, toLine, width) = mark.look()
+    val fill by animateColorAsState(toFill, tween(300), label = "fill")
+    val line by animateColorAsState(toLine, tween(300), label = "line")
+    val ticked = remember { Animatable(if (mark.done && !celebrate) 1f else 0f) }
+    val scale = remember { Animatable(if (celebrate) .7f else 1f) }
+    LaunchedEffect(mark) { ticked.animateTo(if (mark.done) 1f else 0f, tween(320, if (celebrate) 220 else 120)) }
+    LaunchedEffect(Unit) { scale.animateTo(1f, spring(dampingRatio = .6f, stiffness = Spring.StiffnessMediumLow)) }
     val m = if (label != null) modifier.semantics { contentDescription = label } else modifier
-    Canvas(m.size(size)) { drawStar(mark, tick) }
+    Canvas(m.size(size)) {
+        scale(scale.value) { drawStar(fill, line, width, if (mark == Mark.ON_TIME) Color.White else Ink, if (tick) ticked.value else 0f) }
+    }
 }
 
-private fun DrawScope.drawStar(mark: Mark, tick: Boolean) {
+private fun Mark.look() = when (this) {
+    Mark.ON_TIME -> Triple(Green, Green, 1.5f)
+    Mark.MADE_UP -> Triple(Brass, Brass, 1.5f)
+    Mark.WHITE -> Triple(Color.White, Color.White, 1.5f)
+    Mark.OPEN -> Triple(Color.White, Green, 2.6f)
+    Mark.WAITING -> Triple(Color.White, WaitingLine, 2.6f)
+    Mark.UPCOMING -> Triple(Sage, Line, 1.5f)
+    Mark.UNTRACKED -> Triple(Color.Transparent, Line, 1f)
+}
+
+private fun DrawScope.drawStar(fill: Color, line: Color, width: Float, tickColor: Color, ticked: Float) {
     val u = size.minDimension / 48
     val path = starPath(center, 22 * u)
-    val (fill, line, width) = when (mark) {
-        Mark.ON_TIME -> Triple(Green, Green, 1.5f)
-        Mark.MADE_UP -> Triple(Brass, Brass, 1.5f)
-        Mark.WHITE -> Triple(Color.White, Color.White, 1.5f)
-        Mark.OPEN -> Triple(Color.White, Green, 2.6f)
-        Mark.WAITING -> Triple(Color.White, WaitingLine, 2.6f)
-        Mark.UPCOMING -> Triple(Sage, Line, 1.5f)
-        Mark.UNTRACKED -> Triple(Color.Transparent, Line, 1f)
-    }
     drawPath(path, fill)
     drawPath(path, line, style = Stroke(width * u, join = StrokeJoin.Round))
-    if (tick && (mark == Mark.ON_TIME || mark == Mark.MADE_UP || mark == Mark.WHITE)) {
+    if (ticked > 0f) {
         val check = Path().apply { moveTo(17 * u, 24.5f * u); lineTo(22 * u, 29.5f * u); lineTo(31.5f * u, 19 * u) }
-        drawPath(check, if (mark == Mark.ON_TIME) Color.White else Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        val measure = PathMeasure().apply { setPath(check, false) }
+        val part = Path()
+        measure.getSegment(0f, measure.length * ticked, part, true)
+        drawPath(part, tickColor, style = Stroke(2.8f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 }
 
@@ -229,13 +252,14 @@ fun Band(title: String, sub: String? = null, onBack: (() -> Unit)? = null, trail
 
 @Composable
 fun Choice(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = Column(modifier) {
+    val back by animateColorAsState(if (selected) Sage else Sage.copy(alpha = 0f), tween(200), label = "choice")
     Row(
-        Modifier.fillMaxWidth().clip(CardShape).background(if (selected) Sage else Color.Transparent)
+        Modifier.fillMaxWidth().clip(CardShape).background(back)
             .selectable(selected, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         T(text, Modifier.weight(1f), 18, if (selected) FontWeight.SemiBold else FontWeight.Normal)
-        if (selected) Star(Mark.ON_TIME, 28.dp)
+        if (selected) Star(Mark.ON_TIME, 28.dp, celebrate = true)
     }
     if (!selected) HorizontalDivider(color = Line)
 }
