@@ -4,3 +4,8 @@ build/
 local.properties
 .idea/
 *.iml
+
+# Signing keys. Only the public test key belongs here.
+*.jks
+*.keystore
+!app/debug.keystore

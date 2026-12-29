@@ -1,0 +1,20 @@
+name: Translation or source correction
+description: A wrong word, translation, ayah, hadith or reference
+labels: [content]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does it say now, and where?
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+      description: For an ayah, hadith or ruling, please add a source.
+    validations: { required: true }
