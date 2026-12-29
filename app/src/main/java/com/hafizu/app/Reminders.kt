@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.Manifest
 import android.app.AlarmManager
@@ -13,18 +13,18 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.salathabit.core.AlarmKind
-import com.salathabit.core.Cell
-import com.salathabit.core.PrayerId
-import com.salathabit.core.Status
+import com.hafizu.core.AlarmKind
+import com.hafizu.core.Cell
+import com.hafizu.core.PrayerId
+import com.hafizu.core.Status
 import java.time.Duration
 
 /** Keeps exactly one alarm set: the next reminder that matters. Each one sets the one after it. */
 object Reminders {
     private const val CHANNEL = "prayers"
     private const val NOTIFICATION = 1
-    const val FIRE = "com.salathabit.app.FIRE"
-    const val PRAYED = "com.salathabit.app.PRAYED"
+    const val FIRE = "com.hafizu.app.FIRE"
+    const val PRAYED = "com.hafizu.app.PRAYED"
     private const val PRAYER = "prayer"
     private const val KIND = "kind"
 

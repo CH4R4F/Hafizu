@@ -1,4 +1,4 @@
-package com.salathabit.core
+package com.hafizu.core
 
 import java.time.Duration
 import java.time.Instant

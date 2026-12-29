@@ -1,4 +1,4 @@
-package com.salathabit.core
+package com.hafizu.core
 
 import java.time.Duration
 import java.time.Instant
@@ -114,5 +114,21 @@ class CoreTest {
 
     @Test fun `qibla from Cairo points south-east`() {
         assertEquals(136.1, clock.qiblaBearing(), 0.5)
+    }
+
+    @Test fun restoringACopyNeverLosesAPrayer() {
+        val day = java.time.LocalDate.of(2026, 12, 20)
+        val t = java.time.Instant.parse("2026-12-20T00:00:00Z")
+        fun id(p: Prayer) = PrayerId(day, p)
+        val copy = PrayerLog(t).mark(id(Prayer.FAJR), Status.ON_TIME).mark(id(Prayer.ASR), Status.MADE_UP).pause(t.plusSeconds(100))
+        val here = PrayerLog(t.plusSeconds(500)).mark(id(Prayer.ASR), Status.ON_TIME).mark(id(Prayer.ISHA), Status.ON_TIME)
+            .because(id(Prayer.FAJR), Reason.entries.first()).pause(t.plusSeconds(600)).resume(t.plusSeconds(700))
+        val both = here.plus(PrayerLog.decode(copy.encode()))
+        assertEquals(3, both.streak)
+        assertEquals(Status.ON_TIME, both.entries[id(Prayer.ASR)]!!.status)
+        assertEquals(t, both.trackingSince)
+        assertEquals(false, both.isPaused)
+        assertEquals(both, both.plus(copy))
+        assertEquals(both, PrayerLog.decode(both.encode()))
     }
 }

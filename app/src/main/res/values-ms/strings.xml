@@ -223,6 +223,14 @@
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (ringkas)</string>
     <string name="v_malmo">Islamic Center Malmö</string>
+    <string name="save_copy">Simpan salinan solat saya</string>
+    <string name="save_copy_body">Fail untuk disimpan atau dipindahkan ke telefon lain.</string>
+    <string name="restore_copy">Pulihkan salinan</string>
+    <string name="restore_copy_body">Menambah solat yang disimpan kepada yang ada di sini.</string>
+    <string name="copy_saved">Salinan disimpan.</string>
+    <string name="copy_not_saved">Salinan tidak dapat disimpan. Pilih tempat lain.</string>
+    <string name="copy_restored">Rekod solat anda telah kembali.</string>
+    <string name="copy_not_restored">Fail ini bukan salinan daripada Hafizu. Tiada apa-apa yang berubah.</string>
     <plurals name="streak">
         <item quantity="other">%1$s solat dalam rentetan anda</item>
     </plurals>

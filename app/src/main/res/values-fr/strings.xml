@@ -223,6 +223,14 @@
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (court)</string>
     <string name="v_malmo">Centre islamique de Malmö</string>
+    <string name="save_copy">Enregistrer une copie de mes prières</string>
+    <string name="save_copy_body">Un fichier à garder ou à transférer sur un autre téléphone.</string>
+    <string name="restore_copy">Restaurer une copie</string>
+    <string name="restore_copy_body">Ajoute les prières enregistrées à celles d’ici.</string>
+    <string name="copy_saved">Copie enregistrée.</string>
+    <string name="copy_not_saved">La copie n’a pas pu être enregistrée. Choisissez un autre emplacement.</string>
+    <string name="copy_restored">Vos prières sont de retour.</string>
+    <string name="copy_not_restored">Ce fichier n’est pas une copie faite par Hafizu. Rien n’a changé.</string>
     <plurals name="streak">
         <item quantity="one">%1$s prière dans votre série</item>
         <item quantity="many">%1$s prières dans votre série</item>

@@ -15,6 +15,7 @@
 | `Reminders.kt` | Sets one exact alarm for the next event, and shows notifications. |
 | `Adhan.kt`, `AdhanActivity.kt` | Plays the adhan in a foreground service, with a page over the lock screen. |
 | `AdhanSettings.kt`, `Recording.kt` | Choosing what each prayer does and which recording plays. |
+| `PrayerCopy.kt` | Saving the prayers to a file, and restoring them. |
 | `Ui.kt`, `Motion.kt`, `Text.kt` | Colours, shared components, animation, and formatting for each language. |
 
 ## From alarm to adhan
@@ -27,7 +28,7 @@
 ## Rules worth keeping
 
 - No internet permission.
-- The application ID stays `com.salathabit.app`. Changing it makes a different app, and people lose their record.
+- The application ID stays `com.hafizu.app`. Changing it makes a different app, and people lose their record.
 - The format of `prayers.log` must stay readable by newer versions.
 
 ## Tests

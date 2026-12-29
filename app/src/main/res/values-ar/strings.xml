@@ -223,6 +223,14 @@
     <string name="v_ozcan">الحافظ مصطفى أوزجان</string>
     <string name="v_azeez">عاقب عزيز (قصير)</string>
     <string name="v_malmo">المركز الإسلامي في مالمو</string>
+    <string name="save_copy">حفظ نسخة من صلواتي</string>
+    <string name="save_copy_body">ملف تحتفظ به أو تنقله إلى هاتف آخر.</string>
+    <string name="restore_copy">استعادة نسخة</string>
+    <string name="restore_copy_body">يضيف الصلوات المحفوظة إلى الموجودة هنا.</string>
+    <string name="copy_saved">تم حفظ النسخة.</string>
+    <string name="copy_not_saved">تعذّر حفظ النسخة. اختر مكانًا آخر.</string>
+    <string name="copy_restored">عادت صلواتك.</string>
+    <string name="copy_not_restored">هذا الملف ليس نسخة من «حافظوا». لم يتغير شيء.</string>
     <plurals name="streak">
         <item quantity="zero">لا صلوات في تتابعك بعد</item>
         <item quantity="one">صلاة واحدة في تتابعك</item>

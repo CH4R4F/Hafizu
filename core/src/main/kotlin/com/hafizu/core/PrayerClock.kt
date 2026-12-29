@@ -1,4 +1,4 @@
-package com.salathabit.core
+package com.hafizu.core
 
 import com.batoulapps.adhan.CalculationMethod
 import com.batoulapps.adhan.Coordinates

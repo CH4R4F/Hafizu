@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.os.LocaleListCompat
-import com.salathabit.core.*
+import com.hafizu.core.*
 import java.text.Collator
 import java.time.Duration
 import kotlin.math.abs
@@ -269,6 +269,7 @@ fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
         val alerts = s.alerts.values.distinct()
         Setting(stringResource(R.string.adhan_settings), stringResource(if (!s.reminders) R.string.al_off else alerts.singleOrNull()?.title ?: R.string.mixed)) { nav.go("adhan") }
         Toggle(stringResource(R.string.pause), stringResource(R.string.pause_body), state.log.isPaused) { store.setPaused(it) }
+        PrayerCopySettings(store)
         Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { nav.go("welcome") }.heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
             T(stringResource(R.string.how_it_works), size = 17, weight = FontWeight.SemiBold)
         }
