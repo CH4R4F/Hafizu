@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.Manifest
 import android.app.NotificationManager
@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import com.salathabit.core.Prayer
+import com.hafizu.core.Prayer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

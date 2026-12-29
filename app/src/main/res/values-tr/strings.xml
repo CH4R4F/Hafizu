@@ -223,6 +223,14 @@
     <string name="v_ozcan">Hafız Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (kısa)</string>
     <string name="v_malmo">Malmö İslam Merkezi</string>
+    <string name="save_copy">Namazlarımın bir kopyasını kaydet</string>
+    <string name="save_copy_body">Saklamak ya da başka bir telefona taşımak için bir dosya.</string>
+    <string name="restore_copy">Bir kopyayı geri yükle</string>
+    <string name="restore_copy_body">Kaydedilen namazları buradakilere ekler.</string>
+    <string name="copy_saved">Kopya kaydedildi.</string>
+    <string name="copy_not_saved">Kopya kaydedilemedi. Başka bir yer seç.</string>
+    <string name="copy_restored">Namazların geri geldi.</string>
+    <string name="copy_not_restored">Bu dosya Hafizu’nun oluşturduğu bir kopya değil. Hiçbir şey değişmedi.</string>
     <plurals name="streak">
         <item quantity="one">Serinde %1$s namaz</item>
         <item quantity="other">Serinde %1$s namaz</item>

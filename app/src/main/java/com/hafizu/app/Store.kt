@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.app.Application
 import android.content.Context
@@ -7,15 +7,15 @@ import android.os.Build
 import android.util.AtomicFile
 import android.util.Log
 import androidx.core.content.edit
-import com.salathabit.core.Method
-import com.salathabit.core.Place
-import com.salathabit.core.Prayer
-import com.salathabit.core.PrayerClock
-import com.salathabit.core.PrayerId
-import com.salathabit.core.PrayerLog
-import com.salathabit.core.Reason
-import com.salathabit.core.Status
-import com.salathabit.core.Tracker
+import com.hafizu.core.Method
+import com.hafizu.core.Place
+import com.hafizu.core.Prayer
+import com.hafizu.core.PrayerClock
+import com.hafizu.core.PrayerId
+import com.hafizu.core.PrayerLog
+import com.hafizu.core.Reason
+import com.hafizu.core.Status
+import com.hafizu.core.Tracker
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -108,6 +108,14 @@ class Store(private val context: Context) {
 
     fun mark(id: PrayerId, status: Status?) = updateLog { it.mark(id, status) }
     fun because(id: PrayerId, reason: Reason?) = updateLog { it.because(id, reason) }
+    fun copyOfPrayers(): String = flow.value.log.encode()
+
+    /** Throws if the text is not a copy made by Hafizu. */
+    fun restorePrayers(text: String) {
+        val copy = PrayerLog.decode(text)
+        updateLog { it.plus(copy) }
+    }
+
     fun setPaused(paused: Boolean) = updateLog { if (paused) it.pause(now()) else it.resume(now()) }
 
     @Synchronized

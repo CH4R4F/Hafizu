@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.graphics.Color as AndroidColor
 import android.os.Build
@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.salathabit.core.PrayerId
+import com.hafizu.core.PrayerId
 import kotlinx.coroutines.delay
 
 /** Fills the screen while the adhan plays, over the lock screen too, and closes itself when it ends. */

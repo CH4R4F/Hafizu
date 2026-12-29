@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
@@ -41,8 +41,8 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.*
-import com.salathabit.core.Cell
-import com.salathabit.core.Prayer
+import com.hafizu.core.Cell
+import com.hafizu.core.Prayer
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

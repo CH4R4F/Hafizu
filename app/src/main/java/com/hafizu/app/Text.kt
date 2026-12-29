@@ -1,13 +1,13 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.content.Context
 import android.icu.text.SimpleDateFormat
 import android.text.BidiFormatter
 import android.text.format.DateFormat
 import androidx.annotation.StringRes
-import com.salathabit.core.Method
-import com.salathabit.core.Prayer
-import com.salathabit.core.Reason
+import com.hafizu.core.Method
+import com.hafizu.core.Prayer
+import com.hafizu.core.Reason
 import java.text.NumberFormat
 import java.time.Duration
 import java.time.Instant

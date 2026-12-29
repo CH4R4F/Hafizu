@@ -5,6 +5,18 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
+### Added
+
+- Save a copy of your prayers to a file, and restore it on another phone. Restoring adds to what is there and never
+  removes a prayer.
+
+### Changed
+
+- The app ID is now `com.hafizu.app`, before the first release on Google Play. Android sees this as a new app, so it does
+  not update version 1.0.0 or bring over its prayers. Uninstall 1.0.0 after installing this one, or both will remind you.
+
 ## [1.0.0] - 2026-12-29
 
 The first open source release.
@@ -22,5 +34,6 @@ The first open source release.
 
 Versions 0.1 to 0.4 were test builds made before the first release.
 
-[Unreleased]: https://github.com/CH4R4F/Hafizu/compare/v1.0.0...develop
+[Unreleased]: https://github.com/CH4R4F/Hafizu/compare/v1.1.0...develop
+[1.1.0]: https://github.com/CH4R4F/Hafizu/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CH4R4F/Hafizu/releases/tag/v1.0.0

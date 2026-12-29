@@ -37,13 +37,14 @@ Anyone can sign with that key, so it must not be used for Google Play or for wid
    | `HAFIZU_KEY_PASSWORD` | The key password |
 
 The next release then contains a signed APK, and an AAB for Google Play. Android will not install it over a build made
-with the test key: that build has to be uninstalled first, which deletes the prayers recorded in it.
+with the test key: that build has to be uninstalled first, which deletes the prayers recorded in it. Save a copy in Settings before that, and
+restore it afterwards.
 
 ## Google Play
 
 Rules change, so check each point in Play Console.
 
-- **App ID.** `com.salathabit.app` can never change after the first upload.
+- **App ID.** `com.hafizu.app` can never change after the first upload.
 - **Listing.** Text, icon, feature graphic and screenshots are in `fastlane/metadata/android`.
 - **Privacy policy.** `https://github.com/CH4R4F/Hafizu/blob/main/PRIVACY.md`
 - **Data safety.** Nothing is collected or shared. Location is used on the phone only.

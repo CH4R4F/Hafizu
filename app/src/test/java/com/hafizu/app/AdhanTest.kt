@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.Manifest
 import android.app.AlarmManager
@@ -9,7 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.view.KeyEvent
-import com.salathabit.core.*
+import com.hafizu.core.*
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
