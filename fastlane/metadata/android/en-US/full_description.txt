@@ -1,0 +1,18 @@
+Hafizu (حافظوا) is the first word of Quran 2:238: “Guard the prayers”.
+
+It helps you build the habit of salat and return to it gently, without shame.
+
+• One tap to record a prayer. Nothing to plan.
+• A streak that never resets. A missed prayer waits to be made up, and your count carries on.
+• Coming back after many missed prayers? You see one at a time.
+• The adhan at prayer time, even with the phone locked. Choose from eight recordings or use your own, and stop it with one tap.
+• For each prayer: adhan, notification or nothing.
+• Ayat and hadith to encourage you, with their sources.
+• Prayer times and qibla.
+• Pause tracking during menstruation or bleeding after birth.
+
+Hafizu works offline. There is no account, no ads and no tracking. What you record stays with you.
+
+English, Arabic, Urdu, Turkish, French, Indonesian, Malay and Bengali.
+
+Hafizu is open source: https://github.com/CH4R4F/Hafizu

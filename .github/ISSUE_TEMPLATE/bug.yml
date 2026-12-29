@@ -1,0 +1,33 @@
+name: Bug
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Hafizu version
+      placeholder: "1.0.0"
+    validations: { required: true }
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Samsung A54, Android 15
+    validations: { required: true }
+  - type: input
+    id: language
+    attributes:
+      label: Language used in the app
+  - type: markdown
+    attributes:
+      value: For a wrong prayer time, add the city, the calculation method and the time you expected. Issues are public, so leave out your exact address.

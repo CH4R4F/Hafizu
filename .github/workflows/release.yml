@@ -1,0 +1,77 @@
+name: Release
+
+# A version that reaches main and has no release yet is tested, tagged and published.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the version
+        id: version
+        run: |
+          version=$(sh scripts/version.sh)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" --silent 2>/dev/null; then
+            echo "v$version is already released, so there is nothing to do."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+            sh scripts/release-notes.sh "$version" > "$RUNNER_TEMP/notes.md"
+          fi
+      - uses: actions/setup-java@v5
+        if: steps.version.outputs.new
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+        if: steps.version.outputs.new
+      - uses: actions/cache@v5
+        if: steps.version.outputs.new
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('scripts/fetch-test-files.sh') }}
+      - name: Get the Android files the tests need
+        if: steps.version.outputs.new
+        run: sh scripts/fetch-test-files.sh
+      - name: Test
+        if: steps.version.outputs.new
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug
+      - name: Build
+        if: steps.version.outputs.new
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          KEYSTORE_BASE64: ${{ secrets.HAFIZU_KEYSTORE_BASE64 }}
+          HAFIZU_KEYSTORE_PASSWORD: ${{ secrets.HAFIZU_KEYSTORE_PASSWORD }}
+          HAFIZU_KEY_ALIAS: ${{ secrets.HAFIZU_KEY_ALIAS }}
+          HAFIZU_KEY_PASSWORD: ${{ secrets.HAFIZU_KEY_PASSWORD }}
+        run: |
+          mkdir dist
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            export HAFIZU_KEYSTORE="$RUNNER_TEMP/release.jks"
+            printf %s "$KEYSTORE_BASE64" | base64 -d > "$HAFIZU_KEYSTORE"
+            ./gradlew :app:assembleRelease :app:bundleRelease
+            rm "$HAFIZU_KEYSTORE"
+            cp app/build/outputs/apk/release/app-release.apk "dist/hafizu-$VERSION.apk"
+            cp app/build/outputs/bundle/release/app-release.aab "dist/hafizu-$VERSION.aab"
+          else
+            ./gradlew :app:assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "dist/hafizu-$VERSION-test-key.apk"
+            printf '\n---\nThis APK is signed with the public test key. It is for trying Hafizu, not for app stores.\n' >> "$RUNNER_TEMP/notes.md"
+          fi
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+      - name: Publish
+        if: steps.version.outputs.new
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "Hafizu $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
