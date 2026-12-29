@@ -32,6 +32,7 @@ data class Settings(
     val onboarded: Boolean = false,
     val snoozeAt: Instant? = null,
     val alerts: Map<Prayer, Alert> = Prayer.entries.associateWith { Alert.NOTIFICATION },
+    val voice: Voice = Voice.ALAFASY_1,
     /** Names of the audio files chosen by the person, in place of the ones that come with the app. */
     val ownAdhans: Map<Recording, String> = emptyMap(),
 )
@@ -66,6 +67,7 @@ class Store(private val context: Context) {
             onboarded = prefs.getBoolean("onboarded", false),
             snoozeAt = prefs.getLong("snooze", 0).takeIf { it > 0 }?.let(Instant::ofEpochMilli),
             alerts = Prayer.entries.associateWith { p -> Alert.entries.find { it.name == prefs.getString("alert_${p.name}", null) } ?: Alert.NOTIFICATION },
+            voice = Voice.entries.find { it.name == prefs.getString("voice", null) } ?: Voice.ALAFASY_1,
             ownAdhans = Recording.entries.mapNotNull { r -> prefs.getString("own_${r.name}", null)?.let { r to it } }.toMap(),
         )
         val fresh = PrayerLog(now())
@@ -119,6 +121,7 @@ class Store(private val context: Context) {
             putBoolean("reminders", s.reminders)
             putBoolean("onboarded", s.onboarded)
             for ((p, a) in s.alerts) putString("alert_${p.name}", a.name)
+            putString("voice", s.voice.name)
             for (r in Recording.entries) putString("own_${r.name}", s.ownAdhans[r])
             putLong("snooze", s.snoozeAt?.toEpochMilli() ?: 0)
         }

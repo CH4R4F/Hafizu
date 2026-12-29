@@ -51,5 +51,5 @@ needs its own key, which must never be committed.
 - Quran text and translations: [quran-json](https://www.npmjs.com/package/quran-json); Malay (Abdullah Muhammad Basmeih)
   from [quran-api](https://github.com/fawazahmed0/quran-api)
 - Hadith: [hadith-api](https://github.com/fawazahmed0/hadith-api)
-- Adhan: Aaqib Azeez (CC0 1.0). Fajr adhan: Islamic Center Malmö (CC BY 3.0), shortened. Details in `docs/licenses/adhan.md`
+- Adhan: famous muezzins from AlAdhan.com, Aaqib Azeez (CC0 1.0), and Islamic Center Malmö for Fajr (CC BY 3.0, shortened). Terms in `docs/licenses/adhan.md`; the files from AlAdhan are not under an open licence
 - Fonts: Readex Pro and Amiri Quran, under the SIL Open Font License (`docs/licenses`)

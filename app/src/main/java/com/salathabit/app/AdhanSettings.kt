@@ -82,46 +82,42 @@ fun AdhanSettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
     }
 }
 
-/** Tap one to use your own audio file. Both can be heard first. */
+/** Each recording can be heard before it is chosen, and the last choice is an audio file from the phone. */
 @Composable
 private fun Recordings(s: Settings, store: Store) {
     val c = LocalContext.current
     val scope = rememberCoroutineScope()
-    var player by remember { mutableStateOf<Pair<Recording, MediaPlayer>?>(null) }
+    var player by remember { mutableStateOf<Pair<Any, MediaPlayer>?>(null) }
     var changing by rememberSaveable { mutableStateOf(Recording.EVERY_DAY) }
-    var asking by rememberSaveable { mutableStateOf(false) }
     fun quiet() { player?.second?.release(); player = null }
-    fun change(r: Recording, name: String?) = store.updateSettings { it.copy(ownAdhans = if (name == null) it.ownAdhans - r else it.ownAdhans + (r to name)) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { quiet() }
     DisposableEffect(Unit) { onDispose { quiet() } }
     val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { file ->
         if (file != null) scope.launch {
             val r = changing
             val name = withContext(Dispatchers.IO) { r.use(c.applicationContext, file) }
-            if (name != null) change(r, name) else Toast.makeText(c, R.string.not_audio, Toast.LENGTH_LONG).show()
+            if (name != null) store.updateSettings { it.copy(ownAdhans = it.ownAdhans + (r to name)) }
+            else Toast.makeText(c, R.string.not_audio, Toast.LENGTH_LONG).show()
         }
     }
-    fun browse() { quiet(); choose.launch(arrayOf("audio/*", "application/ogg")) }
-    Title(stringResource(R.string.adhan_voice), Modifier.padding(top = 22.dp, bottom = 2.dp), 18)
-    for (r in Recording.entries) Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) {
-            Setting(stringResource(r.title), s.ownAdhans[r] ?: stringResource(R.string.included)) {
-                changing = r
-                if (r in s.ownAdhans) asking = true else browse()
-            }
-        }
-        val on = player?.first == r
-        QuietButton(stringResource(if (on) R.string.stop else R.string.listen), Modifier.padding(start = 8.dp)) {
+    @Composable fun Entry(key: Any, name: String, chosen: Boolean, sub: String? = null, open: (() -> MediaPlayer?)?, pick: () -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
+        Choice(name, chosen, Modifier.weight(1f), sub) { quiet(); pick() }
+        val on = player?.first == key
+        if (open != null) QuietButton(stringResource(if (on) R.string.stop else R.string.listen), Modifier.padding(start = 8.dp)) {
             quiet()
-            if (!on) r.open(c)?.let { p -> p.setOnCompletionListener { quiet() }; p.start(); player = r to p }
+            if (!on) open()?.let { p -> p.setOnCompletionListener { quiet() }; p.start(); player = key to p }
         }
     }
-    T(stringResource(R.string.own_adhan), Modifier.padding(vertical = 8.dp), 14, color = Muted)
-    if (asking) {
-        val pick = stringResource(R.string.choose_file)
-        val included = stringResource(R.string.included)
-        Picker(stringResource(changing.title), listOf(true, false), true, { if (it) pick else included }, { asking = false }) { own ->
-            if (own) browse() else { quiet(); changing.useIncluded(c); change(changing, null) }
+    for (r in Recording.entries) {
+        val own = s.ownAdhans[r]
+        Title(stringResource(if (r == Recording.FAJR) R.string.fajr_adhan else R.string.adhan_voice), Modifier.padding(top = 22.dp, bottom = 4.dp), 18)
+        for (v in r.voices) Entry(v, stringResource(v.title), own == null && r.voice(s) == v, open = { Recording.open(c, v) }) {
+            r.useIncluded(c)
+            store.updateSettings { it.copy(voice = if (r == Recording.FAJR) it.voice else v, ownAdhans = it.ownAdhans - r) }
+        }
+        Entry(r, stringResource(R.string.choose_file), own != null, own, if (own != null) ({ r.open(c) }) else null) {
+            changing = r
+            choose.launch(arrayOf("audio/*", "application/ogg"))
         }
     }
 }

@@ -148,4 +148,12 @@ class AdhanTest {
         assertNotNull(Recording.FAJR.open(app))
         assertNull(Recording.FAJR.use(app, android.net.Uri.fromFile(source))) // The file is gone.
     }
+
+    @Test fun everyRecordingOpensAndFajrKeepsItsOwn() {
+        for (v in Voice.entries) assertNotNull(v.name, Recording.open(app, v)?.also { it.release() })
+        app.store.updateSettings { it.copy(voice = Voice.OZCAN) }
+        val s = Store(app).state.value.settings
+        assertEquals(Voice.OZCAN, Recording.of(Prayer.ISHA).voice(s))
+        assertEquals(Voice.MALMO, Recording.of(Prayer.FAJR).voice(s))
+    }
 }

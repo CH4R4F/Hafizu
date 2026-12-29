@@ -212,11 +212,17 @@
     <string name="listen">Dengar</string>
     <string name="stop">Berhenti</string>
     <string name="fajr_adhan">Azan Subuh</string>
-    <string name="included">Rakaman sedia ada</string>
     <string name="choose_file">Pilih fail audio</string>
-    <string name="own_adhan">Ketik rakaman untuk menggantikannya dengan fail audio dari telefon anda.</string>
     <string name="not_audio">Fail ini tidak dapat digunakan. Pilih fail audio lain di bawah 40 MB.</string>
-    <string name="adhan_credits">Azan oleh Aaqib Azeez (CC0 1.0). Azan Subuh oleh Islamic Center Malmö (CC BY 3.0), dipendekkan.</string>
+    <string name="adhan_credits">Azan oleh Aaqib Azeez (CC0 1.0). Azan Subuh oleh Islamic Center Malmö (CC BY 3.0), dipendekkan. Azan lain daripada AlAdhan.com. Hak cipta milik para muazin.</string>
+    <string name="v_alafasy_1">Mishary Alafasy 1</string>
+    <string name="v_alafasy_2">Mishary Alafasy 2</string>
+    <string name="v_alafasy_3">Mishary Alafasy 3</string>
+    <string name="v_nafees">Ahmad al-Nafees</string>
+    <string name="v_zahrani">Mansour al-Zahrani</string>
+    <string name="v_ozcan">Hafiz Mustafa Özcan</string>
+    <string name="v_azeez">Aaqib Azeez (ringkas)</string>
+    <string name="v_malmo">Islamic Center Malmö</string>
     <plurals name="streak">
         <item quantity="other">%1$s solat dalam rentetan anda</item>
     </plurals>

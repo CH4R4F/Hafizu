@@ -215,8 +215,8 @@ class ScreensTest {
         compose.setContent { SalatTheme { AdhanScreen(PrayerId(day, p), remember { mutableFloatStateOf(.45f) }) {} } }
     }
 
-    @Test @Config(qualifiers = "w390dp-h1300dp-xhdpi") fun adhanSettings() { showAdhanSettings(); shot("70-adhan-settings") }
-    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h1300dp-xhdpi") fun adhanSettingsArabic() { showAdhanSettings(); shot("71-adhan-settings-ar"); assertNoLatinText(setOf(RuntimeEnvironment.getApplication().getString(R.string.adhan_credits))) }
+    @Test @Config(qualifiers = "w390dp-h1900dp-xhdpi") fun adhanSettings() { showAdhanSettings(); shot("70-adhan-settings") }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h1900dp-xhdpi") fun adhanSettingsArabic() { showAdhanSettings(); shot("71-adhan-settings-ar"); assertNoLatinText(setOf(RuntimeEnvironment.getApplication().getString(R.string.adhan_credits))) }
     @Test fun adhanScreen() { showAdhan(Prayer.MAGHRIB); shot("72-adhan") }
     @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun adhanScreenArabic() { showAdhan(Prayer.FAJR); shot("73-adhan-ar"); assertNoLatinText() }
     @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun adhanSmallPhoneLargeText() {
