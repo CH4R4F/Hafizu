@@ -16,6 +16,8 @@ your information to us or to anyone else.
 your streak on a new phone. Your location is not part of that cloud backup. When you copy your phone directly to a new
 one, your settings, including your location, move too. Google handles these backups under its own privacy policy.
 
+**Copies you save.** Settings can save your prayer record to a file, in a place you choose. The file is not encrypted.
+
 **Permissions**
 
 | Permission | Why |

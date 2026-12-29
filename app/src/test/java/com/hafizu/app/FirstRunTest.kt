@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.Manifest
 import android.app.AlarmManager
@@ -14,9 +14,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
-import com.salathabit.core.Prayer
-import com.salathabit.core.PrayerId
-import com.salathabit.core.Status
+import com.hafizu.core.Prayer
+import com.hafizu.core.PrayerId
+import com.hafizu.core.Status
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime

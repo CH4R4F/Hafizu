@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.graphics.Color
 import android.os.Bundle
@@ -13,9 +13,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.salathabit.core.PrayerId
-import com.salathabit.core.Status
-import com.salathabit.core.Tracker
+import com.hafizu.core.PrayerId
+import com.hafizu.core.Status
+import com.hafizu.core.Tracker
 import java.time.Instant
 import kotlinx.coroutines.delay
 

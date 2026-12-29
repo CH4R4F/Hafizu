@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*

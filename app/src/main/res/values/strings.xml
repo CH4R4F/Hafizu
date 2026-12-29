@@ -223,6 +223,14 @@
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (short)</string>
     <string name="v_malmo">Islamic Center Malmö</string>
+    <string name="save_copy">Save a copy of my prayers</string>
+    <string name="save_copy_body">A file to keep, or to move to another phone.</string>
+    <string name="restore_copy">Restore a copy</string>
+    <string name="restore_copy_body">Adds the saved prayers to the ones here.</string>
+    <string name="copy_saved">Copy saved.</string>
+    <string name="copy_not_saved">The copy could not be saved. Choose another place.</string>
+    <string name="copy_restored">Your prayers are back.</string>
+    <string name="copy_not_restored">This file is not a copy made by Hafizu. Nothing was changed.</string>
     <plurals name="streak">
         <item quantity="one">%1$s prayer in your streak</item>
         <item quantity="other">%1$s prayers in your streak</item>

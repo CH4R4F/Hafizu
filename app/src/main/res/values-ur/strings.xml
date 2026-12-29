@@ -223,6 +223,14 @@
     <string name="v_ozcan">حافظ مصطفیٰ اوزجان</string>
     <string name="v_azeez">عاقب عزیز (مختصر)</string>
     <string name="v_malmo">اسلامی مرکز مالمو</string>
+    <string name="save_copy">میری نمازوں کی نقل محفوظ کریں</string>
+    <string name="save_copy_body">رکھنے یا دوسرے فون پر لے جانے کے لیے ایک فائل۔</string>
+    <string name="restore_copy">نقل بحال کریں</string>
+    <string name="restore_copy_body">محفوظ نمازیں یہاں موجود نمازوں میں شامل ہو جاتی ہیں۔</string>
+    <string name="copy_saved">نقل محفوظ ہو گئی۔</string>
+    <string name="copy_not_saved">نقل محفوظ نہیں ہو سکی۔ کوئی اور جگہ منتخب کریں۔</string>
+    <string name="copy_restored">آپ کی نمازیں واپس آ گئیں۔</string>
+    <string name="copy_not_restored">یہ فائل حافظوا کی بنائی ہوئی نقل نہیں ہے۔ کچھ تبدیل نہیں ہوا۔</string>
     <plurals name="streak">
         <item quantity="one">آپ کے تسلسل میں %1$s نماز</item>
         <item quantity="other">آپ کے تسلسل میں %1$s نمازیں</item>

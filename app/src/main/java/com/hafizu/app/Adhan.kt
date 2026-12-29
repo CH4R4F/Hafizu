@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.app.AlarmManager
 import android.app.Notification
@@ -20,7 +20,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import com.salathabit.core.PrayerId
+import com.hafizu.core.PrayerId
 import java.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -127,8 +127,8 @@ class AdhanService : Service() {
         private const val NOTIFICATION = 2
         private const val PRAYER = "prayer"
         private const val TEST = "test"
-        private const val STOP = "com.salathabit.app.STOP"
-        const val TRY = "com.salathabit.app.TRY"
+        private const val STOP = "com.hafizu.app.STOP"
+        const val TRY = "com.hafizu.app.TRY"
         val SOUND = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
         private val flow = MutableStateFlow<PlayingAdhan?>(null)
         val playing: StateFlow<PlayingAdhan?> = flow

@@ -223,6 +223,14 @@
     <string name="v_ozcan">হাফিজ মুস্তাফা ওজজান</string>
     <string name="v_azeez">আকিব আজিজ (সংক্ষিপ্ত)</string>
     <string name="v_malmo">ইসলামিক সেন্টার মালমো</string>
+    <string name="save_copy">আমার নামাজের একটি কপি সংরক্ষণ করুন</string>
+    <string name="save_copy_body">রেখে দেওয়ার বা অন্য ফোনে নেওয়ার জন্য একটি ফাইল।</string>
+    <string name="restore_copy">কপি ফিরিয়ে আনুন</string>
+    <string name="restore_copy_body">সংরক্ষিত নামাজগুলো এখানকার নামাজের সঙ্গে যোগ করে।</string>
+    <string name="copy_saved">কপি সংরক্ষিত হয়েছে।</string>
+    <string name="copy_not_saved">কপি সংরক্ষণ করা যায়নি। অন্য জায়গা বেছে নিন।</string>
+    <string name="copy_restored">আপনার নামাজগুলো ফিরে এসেছে।</string>
+    <string name="copy_not_restored">এই ফাইলটি হাফিজুর তৈরি কপি নয়। কিছুই বদলায়নি।</string>
     <plurals name="streak">
         <item quantity="one">আপনার ধারায় %1$sটি নামাজ</item>
         <item quantity="other">আপনার ধারায় %1$sটি নামাজ</item>

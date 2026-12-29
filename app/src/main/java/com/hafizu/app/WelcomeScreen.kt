@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -19,7 +19,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.salathabit.core.Prayer
+import com.hafizu.core.Prayer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import android.content.Context
 import android.media.MediaPlayer
@@ -7,7 +7,7 @@ import android.provider.OpenableColumns
 import android.util.Log
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
-import com.salathabit.core.Prayer
+import com.hafizu.core.Prayer
 import java.io.File
 import java.io.IOException
 

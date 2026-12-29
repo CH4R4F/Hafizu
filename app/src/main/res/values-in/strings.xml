@@ -223,6 +223,14 @@
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (singkat)</string>
     <string name="v_malmo">Islamic Center Malmö</string>
+    <string name="save_copy">Simpan salinan salatku</string>
+    <string name="save_copy_body">Berkas untuk disimpan atau dipindahkan ke ponsel lain.</string>
+    <string name="restore_copy">Pulihkan salinan</string>
+    <string name="restore_copy_body">Menambahkan salat yang tersimpan ke yang ada di sini.</string>
+    <string name="copy_saved">Salinan tersimpan.</string>
+    <string name="copy_not_saved">Salinan tidak dapat disimpan. Pilih tempat lain.</string>
+    <string name="copy_restored">Catatan salatmu sudah kembali.</string>
+    <string name="copy_not_restored">Berkas ini bukan salinan dari Hafizu. Tidak ada yang berubah.</string>
     <plurals name="streak">
         <item quantity="other">%1$s salat dalam rangkaianmu</item>
     </plurals>

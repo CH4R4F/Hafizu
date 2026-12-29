@@ -1,4 +1,4 @@
-package com.salathabit.app
+package com.hafizu.app
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -14,7 +14,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.salathabit.core.*
+import com.hafizu.core.*
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.TimeZone

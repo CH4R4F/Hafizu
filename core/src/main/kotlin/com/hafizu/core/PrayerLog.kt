@@ -1,4 +1,4 @@
-package com.salathabit.core
+package com.hafizu.core
 
 import java.time.Instant
 
@@ -39,6 +39,21 @@ data class PrayerLog(
 
     fun resume(now: Instant) =
         if (isPaused) copy(pauses = pauses.dropLast(1) + pauses.last().copy(end = now)) else this
+
+    /** Adds a saved copy. Nothing recorded here is lost: where both know a prayer, this log is kept. */
+    fun plus(copy: PrayerLog): PrayerLog {
+        val ours = entries.filterValues { it.status != null }
+        // The same pause may be over in one log and still going on in the other.
+        val all = (pauses + copy.pauses).groupBy { it.start }.values
+            .map { same -> same.filter { it.end != null }.maxByOrNull { it.end!! } ?: same.first() }
+            .sortedBy { it.start }
+        return PrayerLog(
+            minOf(trackingSince, copy.trackingSince),
+            entries + copy.entries + ours,
+            // Only the last pause can still be going on.
+            all.mapIndexed { i, p -> if (p.end == null && i < all.lastIndex) p.copy(end = all[i + 1].start) else p },
+        )
+    }
 
     fun encode(): String = buildString {
         appendLine(HEADER)
