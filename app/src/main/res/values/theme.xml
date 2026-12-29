@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green">#0E4B3C</color>
+    <style name="Theme.Salat" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/green</item>
+        <item name="colorPrimary">@color/green</item>
+        <item name="colorAccent">@color/green</item>
+    </style>
+</resources>

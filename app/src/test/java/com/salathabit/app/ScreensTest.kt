@@ -1,0 +1,140 @@
+package com.salathabit.app
+
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.runtime.*
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.test.core.app.ApplicationProvider
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.salathabit.core.*
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.TimeZone
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w390dp-h844dp-xhdpi")
+class ScreensTest {
+    @get:Rule val compose = createComposeRule()
+
+    private val zone = ZoneId.of("Africa/Cairo")
+    private val day = LocalDate.of(2026, 12, 29)
+    private fun at(h: Int, m: Int = 0, d: LocalDate = day) = d.atTime(h, m).atZone(zone).toInstant()
+    private val clock = PrayerClock(Place(30.04, 31.24), Method.EGYPT, false, zone)
+    private val settings = Settings(Place(30.04, 31.24), "Cairo", Method.EGYPT, reminders = true, onboarded = true)
+    private lateinit var store: Store
+
+    @Before fun setUp() {
+        TimeZone.setDefault(TimeZone.getTimeZone(zone))
+        store = Store(ApplicationProvider.getApplicationContext())
+    }
+
+    /** Two weeks of prayers with a few made up, up to Dhuhr today. */
+    private fun sample(): PrayerLog {
+        var log = PrayerLog(at(6, 45, day.minusDays(13)))
+        val made = mapOf(4 to Reason.ASLEEP, 5 to Reason.ASLEEP, 1 to Reason.WORK, 0 to Reason.ASLEEP)
+        for (n in 13 downTo 0) for (p in Prayer.entries) {
+            val id = PrayerId(day.minusDays(n.toLong()), p)
+            if (clock.start(id) > at(14) || clock.window(id).end <= log.trackingSince) continue
+            val reason = made[n].takeIf { p == Prayer.FAJR }
+            log = if (reason != null) log.mark(id, Status.MADE_UP).because(id, reason) else log.mark(id, Status.ON_TIME)
+        }
+        return log
+    }
+
+    private fun show(route: String, log: PrayerLog = sample(), h: Int = 15, m: Int = 0, d: LocalDate = day) =
+        compose.setContent { SalatTheme { Screen(route, Nav({ listOf(route) }, {}), store, AppState(settings, log), Tracker(clock, log, at(h, m, d))) } }
+
+    private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screens/$name.png")
+
+    private val behind = PrayerLog(at(5, 30, day.minusDays(14))).mark(PrayerId(day.minusDays(14), Prayer.FAJR), Status.MADE_UP)
+
+    @Test fun language() { show("language"); shot("01-language") }
+    @Test fun location() { show("location"); shot("02-location") }
+    @Test fun reminders() { show("reminders"); shot("03-reminders") }
+    @Test fun today() { show("today"); shot("04-today"); compose.onNodeWithText("I prayed Asr").assertIsDisplayed() }
+    @Test fun todayAfterPraying() {
+        show("today", sample().mark(PrayerId(day, Prayer.ASR), Status.ON_TIME)); shot("05-today-prayed")
+        compose.onAllNodesWithText("I prayed", substring = true).assertCountEquals(0)
+    }
+    @Test fun prayed() { show("prayed:$day/ASR", sample().mark(PrayerId(day, Prayer.ASR), Status.ON_TIME)); shot("06-prayed") }
+    @Test fun times() { show("times"); shot("07-times") }
+    @Test fun checkIn() { show("checkin:$day/ASR", h = 17, m = 30); shot("08-checkin") }
+    @Test fun missed() { show("missed:$day/ASR", sample().because(PrayerId(day, Prayer.ASR), Reason.FORGOT), 17, 30); shot("09-missed") }
+    @Test fun comeBack() { show("comeback:$day/ASR", h = 17, m = 30); shot("10-comeback") }
+    @Test fun streak() { show("streak"); shot("11-streak") }
+    @Test fun makeUp() { show("makeup", behind); shot("12-makeup") }
+    @Test fun allMadeUp() { show("makeup"); shot("13-makeup-clear"); compose.onNodeWithText("Nothing is waiting").assertIsDisplayed() }
+    @Test fun waiting() { show("waiting", behind); shot("14-waiting") }
+    @Test fun settings() { show("settings"); shot("15-settings") }
+    @Test fun qibla() { show("qibla"); shot("16-qibla") }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun todayArabic() { show("today"); shot("20-today-ar") }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun streakArabic() { show("streak"); shot("21-streak-ar") }
+    @Test @Config(qualifiers = "ur-ldrtl-w390dp-h844dp-xhdpi") fun todayUrdu() { show("today"); shot("22-today-ur") }
+    @Test @Config(qualifiers = "bn-w390dp-h844dp-xhdpi") fun todayBengali() { show("today"); shot("23-today-bn") }
+    @Test @Config(qualifiers = "fr-w390dp-h844dp-xhdpi") fun checkInFrench() { show("checkin:$day/ASR", h = 17, m = 30); shot("24-checkin-fr") }
+    @Test @Config(qualifiers = "tr-w390dp-h844dp-xhdpi") fun prayedTurkish() { show("prayed:$day/ASR"); shot("25-prayed-tr") }
+    @Test @Config(qualifiers = "in-w390dp-h844dp-xhdpi") fun waitingIndonesian() { show("waiting", behind); shot("26-waiting-in") }
+    @Test @Config(qualifiers = "ms-w390dp-h844dp-xhdpi") fun missedMalay() { show("missed:$day/ASR", h = 17, m = 30); shot("27-missed-ms") }
+
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun smallPhoneLargeText() {
+        RuntimeEnvironment.setFontScale(1.5f)
+        show("checkin:$day/ASR", h = 17, m = 30); shot("30-small-checkin")
+        compose.onNodeWithText("Not yet").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun smallPhoneToday() {
+        RuntimeEnvironment.setFontScale(1.5f)
+        show("today"); shot("31-small-today")
+        compose.onNodeWithText("I prayed Asr").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun answeringMadeUpSavesItAndKeepsTheStreak() {
+        val id = PrayerId(day, Prayer.ASR)
+        var went = emptyList<String>()
+        val before = store.state.value.log.streak
+        compose.setContent {
+            SalatTheme { Screen("checkin:$id", Nav({ listOf("today", "checkin:$id") }, { went = it }), store, AppState(settings, sample()), Tracker(clock, sample(), at(17, 30))) }
+        }
+        compose.onNodeWithText("Made up").performClick()
+        assertEquals(listOf("today", "prayed:$id"), went)
+        assertEquals(before + 1, store.state.value.log.streak)
+        assertEquals(Status.MADE_UP, Store(ApplicationProvider.getApplicationContext()).state.value.log.entries[id]?.status)
+    }
+
+    @Test fun aDamagedFileIsKeptNotOverwritten() {
+        val dir = RuntimeEnvironment.getApplication().filesDir
+        dir.resolve("prayers.log").writeText("broken")
+        val again = Store(RuntimeEnvironment.getApplication())
+        assertTrue(again.state.value.loadFailed)
+        assertEquals("broken", dir.listFiles()!!.single { it.name.endsWith(".damaged") }.readText())
+    }
+
+    @Test fun everyLanguageHasQuotes() {
+        val c = RuntimeEnvironment.getApplication()
+        for (q in Quotes.all(c)) for ((tag, _) in LANGUAGES) {
+            val text = q.translation(java.util.Locale.forLanguageTag(tag))
+            if (tag == "ar") assertNull(text) else assertTrue(!text.isNullOrBlank())
+        }
+    }
+}
