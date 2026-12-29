@@ -193,6 +193,7 @@
     <string name="m_qatar">কাতার</string>
     <string name="m_singapore">সিঙ্গাপুর, মালয়েশিয়া, ইন্দোনেশিয়া</string>
     <string name="m_moonsighting">চাঁদ দেখা কমিটি (Moonsighting)</string>
+    <string name="palestine">ফিলিস্তিন</string>
     <plurals name="streak">
         <item quantity="one">আপনার ধারায় %1$sটি নামাজ</item>
         <item quantity="other">আপনার ধারায় %1$sটি নামাজ</item>

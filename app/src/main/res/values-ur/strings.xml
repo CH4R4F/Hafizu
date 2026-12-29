@@ -193,6 +193,7 @@
     <string name="m_qatar">قطر</string>
     <string name="m_singapore">سنگاپور، ملائیشیا، انڈونیشیا</string>
     <string name="m_moonsighting">رویت ہلال کمیٹی (Moonsighting)</string>
+    <string name="palestine">فلسطین</string>
     <plurals name="streak">
         <item quantity="one">آپ کے تسلسل میں %1$s نماز</item>
         <item quantity="other">آپ کے تسلسل میں %1$s نمازیں</item>

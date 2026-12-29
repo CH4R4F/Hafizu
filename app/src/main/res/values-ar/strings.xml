@@ -193,6 +193,7 @@
     <string name="m_qatar">قطر</string>
     <string name="m_singapore">سنغافورة، ماليزيا، إندونيسيا</string>
     <string name="m_moonsighting">لجنة رؤية الهلال</string>
+    <string name="palestine">فلسطين</string>
     <plurals name="streak">
         <item quantity="zero">لا صلوات في تتابعك بعد</item>
         <item quantity="one">صلاة واحدة في تتابعك</item>

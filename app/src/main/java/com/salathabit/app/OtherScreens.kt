@@ -109,7 +109,7 @@ fun LocationScreen(state: AppState, store: Store, nav: Nav) = Column(Modifier.fi
             Title(stringResource(R.string.or_city), Modifier.padding(top = 22.dp, bottom = 4.dp), 18)
         }
         items(cities, { it.name }) { city ->
-            Choice(stringResource(city.title), state.settings.city == city.name, sub = city.country(c.locale)) { choose(Place(city.latitude, city.longitude), city.name) }
+            Choice(stringResource(city.title), state.settings.city == city.name, sub = city.country(c)) { choose(Place(city.latitude, city.longitude), city.name) }
         }
     }
 }

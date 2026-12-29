@@ -193,6 +193,7 @@
     <string name="m_qatar">Qatar</string>
     <string name="m_singapore">Singapura, Malaysia, Indonesia</string>
     <string name="m_moonsighting">Komite Rukyat Hilal</string>
+    <string name="palestine">Palestina</string>
     <plurals name="streak">
         <item quantity="other">%1$s salat dalam rangkaianmu</item>
     </plurals>

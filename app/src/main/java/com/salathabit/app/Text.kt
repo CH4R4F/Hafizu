@@ -99,8 +99,8 @@ object Quotes {
 
 /** [name] is how a choice is saved, so it never changes. [title] is what people read. */
 class City(val name: String, @get:StringRes val title: Int, private val country: String, val latitude: Double, val longitude: Double) {
-    /** The country in the reader's language, or null where it is disputed. */
-    fun country(locale: Locale): String? = country.ifEmpty { null }?.let { Locale("", it).getDisplayCountry(locale) }
+    /** The country in the reader's language. Android has its own name for each, but calls Palestine "Palestinian Territories". */
+    fun country(c: Context): String = if (country == "PS") c.getString(R.string.palestine) else Locale("", country).getDisplayCountry(c.locale)
 }
 
 @get:StringRes
@@ -144,7 +144,7 @@ val CITIES = listOf(
     City("Istanbul", R.string.city_istanbul, "TR", 41.01, 28.98),
     City("Jakarta", R.string.city_jakarta, "ID", -6.21, 106.85),
     City("Jeddah", R.string.city_jeddah, "SA", 21.49, 39.19),
-    City("Jerusalem", R.string.city_jerusalem, "", 31.77, 35.21),
+    City("Jerusalem", R.string.city_jerusalem, "PS", 31.77, 35.21),
     City("Kabul", R.string.city_kabul, "AF", 34.56, 69.21),
     City("Karachi", R.string.city_karachi, "PK", 24.86, 67.01),
     City("Khartoum", R.string.city_khartoum, "SD", 15.50, 32.56),

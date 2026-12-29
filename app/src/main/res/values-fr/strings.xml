@@ -193,6 +193,7 @@
     <string name="m_qatar">Qatar</string>
     <string name="m_singapore">Singapour, Malaisie, Indonésie</string>
     <string name="m_moonsighting">Comité d’observation de la lune</string>
+    <string name="palestine">Palestine</string>
     <plurals name="streak">
         <item quantity="one">%1$s prière dans votre série</item>
         <item quantity="many">%1$s prières dans votre série</item>

@@ -193,6 +193,7 @@
     <string name="m_qatar">Katar</string>
     <string name="m_singapore">Singapur, Malezya, Endonezya</string>
     <string name="m_moonsighting">Hilal Gözlem Komitesi</string>
+    <string name="palestine">Filistin</string>
     <plurals name="streak">
         <item quantity="one">Serinde %1$s namaz</item>
         <item quantity="other">Serinde %1$s namaz</item>

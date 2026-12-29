@@ -183,6 +183,10 @@ class ScreensTest {
     }
 
     @Test @Config(qualifiers = "ar-ldrtl-w390dp-h2400dp-xhdpi") fun locationArabic() { show("location"); shot("60-location-ar"); assertNoLatinText() }
+    @Test @Config(qualifiers = "ar") fun jerusalemAndGazaAreInPalestine() {
+        val c = RuntimeEnvironment.getApplication()
+        for (name in listOf("Jerusalem", "Gaza")) assertEquals("فلسطين", CITIES.single { it.name == name }.country(c))
+    }
     @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun settingsArabic() { show("settings"); shot("61-settings-ar"); assertNoLatinText() }
     @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun timesArabic() { show("times"); shot("62-times-ar"); assertNoLatinText(); compose.onNodeWithText("٢٩", substring = true).assertExists() }
     @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun checkInArabic() { show("checkin:$day/ASR", h = 17, m = 30); assertNoLatinText() }

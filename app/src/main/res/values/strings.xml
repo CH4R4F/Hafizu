@@ -193,6 +193,7 @@
     <string name="m_qatar">Qatar</string>
     <string name="m_singapore">Singapore, Malaysia, Indonesia</string>
     <string name="m_moonsighting">Moonsighting Committee</string>
+    <string name="palestine">Palestine</string>
     <plurals name="streak">
         <item quantity="one">%1$s prayer in your streak</item>
         <item quantity="other">%1$s prayers in your streak</item>
