@@ -61,6 +61,7 @@ fun Screen(route: String, nav: Nav, store: Store, state: AppState, tracker: Trac
         name == "today" -> TodayScreen(state, tracker, store, nav)
         name == "times" -> TimesScreen(tracker, nav)
         name == "streak" -> StreakScreen(tracker, nav)
+        name == "adhan" -> AdhanSettingsScreen(state, store, nav)
         name == "settings" -> SettingsScreen(state, store, nav)
         name == "qibla" -> QiblaScreen(tracker, nav)
         name == "makeup" -> MakeUpScreen(tracker, store, nav)

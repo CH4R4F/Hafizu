@@ -204,4 +204,24 @@ class ScreensTest {
     }
     @Test @Config(qualifiers = "bn-w390dp-h2400dp-xhdpi") fun locationBengali() { show("location"); shot("64-location-bn"); assertNoLatinText() }
     @Test @Config(qualifiers = "tr-w390dp-h2400dp-xhdpi") fun locationTurkish() { show("location"); shot("65-location-tr") }
+
+    private val adhans = settings.copy(alerts = Prayer.entries.associateWith { Alert.ADHAN } + (Prayer.DHUHR to Alert.NOTIFICATION))
+    private fun showAdhanSettings() = compose.setContent { SalatTheme { Screen("adhan", Nav({ listOf("adhan") }, {}), store, AppState(adhans, sample()), Tracker(clock, sample(), at(15))) } }
+    private fun showAdhan(p: Prayer) {
+        store.updateSettings { adhans }
+        store.now = { clock.start(PrayerId(day, p)) }
+        RuntimeEnvironment.getApplication().store.updateSettings { adhans }
+        RuntimeEnvironment.getApplication().store.now = store.now
+        compose.setContent { SalatTheme { AdhanScreen(PrayerId(day, p), remember { mutableFloatStateOf(.45f) }) {} } }
+    }
+
+    @Test @Config(qualifiers = "w390dp-h1300dp-xhdpi") fun adhanSettings() { showAdhanSettings(); shot("70-adhan-settings") }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h1300dp-xhdpi") fun adhanSettingsArabic() { showAdhanSettings(); shot("71-adhan-settings-ar"); assertNoLatinText(setOf(RuntimeEnvironment.getApplication().getString(R.string.adhan_credits))) }
+    @Test fun adhanScreen() { showAdhan(Prayer.MAGHRIB); shot("72-adhan") }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun adhanScreenArabic() { showAdhan(Prayer.FAJR); shot("73-adhan-ar"); assertNoLatinText() }
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi") fun adhanSmallPhoneLargeText() {
+        RuntimeEnvironment.setFontScale(1.5f)
+        showAdhan(Prayer.MAGHRIB); shot("74-adhan-small")
+        compose.onNodeWithText("Stop the adhan").assertIsDisplayed()
+    }
 }

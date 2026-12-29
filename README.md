@@ -9,6 +9,7 @@ An Android app that helps Muslims build and keep the habit of salat.
 - **One at a time** after many missed prayers: only the next one is shown, and the full count has its own page.
 - **Eight languages:** English, Arabic, Urdu, Turkish, French, Indonesian, Malay and Bengali.
 - **Ayat and hadith** in Arabic, with a translation and source.
+- **Adhan** at prayer time, with the app closed and over the lock screen. Adhan, notification or nothing for each prayer, a separate adhan for Fajr, and your own audio file if you prefer. Stop it with one tap or a volume button.
 - **Reminders** when a prayer begins and 30 minutes before it ends, if it is still open.
 - **Works offline.** No account, ads or analytics. Prayers and location are kept on the phone. The prayer log is
   included in the phone's encrypted Google backup when that is turned on; the location is not.
@@ -42,6 +43,7 @@ needs its own key, which must never be committed.
 
 - A scholar should review the ayat and hadith excerpts, their translations and the wording about make-up prayers.
 - Native speakers should review the app's text in each language.
+- Google Play asks apps that fill the lock screen to declare it (`USE_FULL_SCREEN_INTENT`), and to declare the media playback service. Without approval, people allow the screen themselves from the adhan settings.
 
 ## Sources
 
@@ -49,4 +51,5 @@ needs its own key, which must never be committed.
 - Quran text and translations: [quran-json](https://www.npmjs.com/package/quran-json); Malay (Abdullah Muhammad Basmeih)
   from [quran-api](https://github.com/fawazahmed0/quran-api)
 - Hadith: [hadith-api](https://github.com/fawazahmed0/hadith-api)
+- Adhan: Aaqib Azeez (CC0 1.0). Fajr adhan: Islamic Center Malmö (CC BY 3.0), shortened. Details in `docs/licenses/adhan.md`
 - Fonts: Readex Pro and Amiri Quran, under the SIL Open Font License (`docs/licenses`)

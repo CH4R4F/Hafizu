@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -212,9 +213,10 @@ private val ButtonShape = RoundedCornerShape(16.dp)
 val CardShape = RoundedCornerShape(16.dp)
 
 @Composable
-fun MainButton(text: String, modifier: Modifier = Modifier, brass: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) = Button(
+fun MainButton(text: String, modifier: Modifier = Modifier, brass: Boolean = false, outlined: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) = Button(
     onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, ButtonShape,
-    ButtonDefaults.buttonColors(if (brass) Brass else Green, if (brass) Ink else Color.White),
+    ButtonDefaults.buttonColors(if (outlined) Color.White else if (brass) Brass else Green, if (outlined) Green else if (brass) Ink else Color.White),
+    border = if (outlined) BorderStroke(1.5.dp, Green) else null,
 ) { T(text, size = 17, weight = FontWeight.SemiBold, align = TextAlign.Center) }
 
 @Composable
@@ -296,5 +298,5 @@ fun QuoteCard(quote: Quote, modifier: Modifier = Modifier) =
 fun PrayerName(prayer: Prayer) {
     val c = LocalContext.current
     if (c.locale.language != "ar") Arabic(prayer.arabic, 28, color = Brass)
-    Title(c.getString(prayer.title), size = 54, color = Color.White, align = TextAlign.Center)
+    Title(c.getString(prayer.title), size = if (LocalDensity.current.fontScale > 1.3f) 42 else 54, color = Color.White, align = TextAlign.Center)
 }

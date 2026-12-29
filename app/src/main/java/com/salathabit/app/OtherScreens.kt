@@ -127,8 +127,9 @@ private fun locate(c: Context, cancel: CancellationSignal, done: (Location?) -> 
 
 @Composable
 fun RemindersScreen(store: Store, nav: Nav) = Page(Green) {
+    var adhan by rememberSaveable { mutableStateOf(false) }
     fun finish(on: Boolean) {
-        store.updateSettings { it.copy(reminders = on) }
+        store.updateSettings { it.copy(reminders = on, alerts = if (adhan) Prayer.entries.associateWith { Alert.ADHAN } else it.alerts) }
         store.finishSetup()
         nav.home()
     }
@@ -146,9 +147,12 @@ fun RemindersScreen(store: Store, nav: Nav) = Page(Green) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(Color.White)
             .navigationBarsPadding().padding(horizontal = 24.dp).padding(top = 24.dp, bottom = 12.dp),
     ) {
-        MainButton(stringResource(R.string.turn_on_reminders)) {
+        fun turnOn(withAdhan: Boolean) {
+            adhan = withAdhan
             if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else finish(true)
         }
+        MainButton(stringResource(R.string.play_adhan)) { turnOn(true) }
+        MainButton(stringResource(R.string.only_notifications), Modifier.padding(top = 10.dp), outlined = true) { turnOn(false) }
         QuietButton(stringResource(R.string.not_now), Modifier.fillMaxWidth()) { finish(false) }
     }
 }
@@ -256,20 +260,14 @@ fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
     val c = LocalContext.current
     val s = state.settings
     var picking by rememberSaveable { mutableStateOf<String?>(null) }
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> store.updateSettings { it.copy(reminders = ok) } }
     Band(stringResource(R.string.settings), onBack = nav::back)
     Column(Modifier.padding(horizontal = 24.dp, vertical = 10.dp).navigationBarsPadding()) {
         Setting(stringResource(R.string.language), LANGUAGES.first { it.first == c.languageTag }.second) { nav.go("language") }
         Setting(stringResource(R.string.location), stringResource(CITIES.find { it.name == s.city }?.title ?: R.string.my_location)) { nav.go("location") }
         Setting(stringResource(R.string.method), stringResource(s.method.title)) { picking = "method" }
         Setting(stringResource(R.string.asr_time), stringResource(if (s.hanafiAsr) R.string.asr_hanafi else R.string.asr_standard)) { picking = "asr" }
-        Toggle(stringResource(R.string.reminders), stringResource(R.string.reminders_body), s.reminders) { on ->
-            if (on && Build.VERSION.SDK_INT >= 33 && !Reminders.canNotify(c)) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
-            else store.updateSettings { it.copy(reminders = on) }
-        }
-        if (!Reminders.canNotify(c)) QuietButton(stringResource(R.string.notif_blocked)) {
-            c.startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, c.packageName))
-        }
+        val alerts = s.alerts.values.distinct()
+        Setting(stringResource(R.string.adhan_settings), stringResource(if (!s.reminders) R.string.al_off else alerts.singleOrNull()?.title ?: R.string.mixed)) { nav.go("adhan") }
         Toggle(stringResource(R.string.pause), stringResource(R.string.pause_body), state.log.isPaused) { store.setPaused(it) }
         Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { nav.go("welcome") }.heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
             T(stringResource(R.string.how_it_works), size = 17, weight = FontWeight.SemiBold)
@@ -285,7 +283,7 @@ fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
 }
 
 @Composable
-private fun Setting(title: String, value: String, onClick: () -> Unit) {
+fun Setting(title: String, value: String, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(vertical = 14.dp)) {
         T(title, size = 17, weight = FontWeight.SemiBold)
         T(value, size = 15, color = Muted)
@@ -294,7 +292,7 @@ private fun Setting(title: String, value: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Toggle(title: String, sub: String, on: Boolean, change: (Boolean) -> Unit) {
+fun Toggle(title: String, sub: String, on: Boolean, change: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = change).padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 16.dp)) {
             T(title, size = 17, weight = FontWeight.SemiBold)
@@ -306,7 +304,7 @@ private fun Toggle(title: String, sub: String, on: Boolean, change: (Boolean) ->
 }
 
 @Composable
-private fun <V> Picker(title: String, options: List<V>, chosen: V, label: (V) -> String, close: () -> Unit, pick: (V) -> Unit) = AlertDialog(
+fun <V> Picker(title: String, options: List<V>, chosen: V?, label: (V) -> String, close: () -> Unit, pick: (V) -> Unit) = AlertDialog(
     close, confirmButton = { QuietButton(stringResource(R.string.close), onClick = close) }, title = { Title(title, size = 20) }, containerColor = Color.White,
     text = { LazyColumn { items(options) { o -> Choice(label(o), o == chosen) { pick(o); close() } } } },
 )

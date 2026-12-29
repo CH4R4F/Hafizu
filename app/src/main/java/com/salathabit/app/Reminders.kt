@@ -52,9 +52,17 @@ object Reminders {
         (Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
 
-    fun clear(context: Context) = NotificationManagerCompat.from(context).cancel(NOTIFICATION)
+    fun clear(context: Context) {
+        AdhanService.dismiss(context)
+        NotificationManagerCompat.from(context).cancel(NOTIFICATION)
+    }
 
     fun handle(context: Context, intent: Intent) {
+        if (intent.action == AdhanService.TRY) {
+            val tracker = context.store.tracker() ?: return
+            AdhanService.start(context, tracker.current ?: tracker.next, test = true)
+            return
+        }
         val id = intent.getStringExtra(PRAYER)?.let(PrayerId::parse) ?: return
         val store = context.store
         val tracker = store.tracker() ?: return
@@ -64,13 +72,23 @@ object Reminders {
                 if (tracker.cell(id) == Cell.NOW) store.mark(id, Status.ON_TIME)
             }
             FIRE -> {
-                if (tracker.cell(id) == Cell.NOW) show(context, id, AlarmKind.valueOf(intent.getStringExtra(KIND)!!))
+                val kind = AlarmKind.valueOf(intent.getStringExtra(KIND)!!)
+                val alert = store.state.value.settings.alerts.getValue(id.prayer)
+                when {
+                    tracker.cell(id) != Cell.NOW -> Unit
+                    kind == AlarmKind.SNOOZE -> show(context, id, kind) // Asked for by hand, so it always comes.
+                    alert == Alert.OFF -> Unit
+                    kind == AlarmKind.START && alert == Alert.ADHAN && AdhanService.start(context, id) -> Unit
+                    else -> show(context, id, kind)
+                }
                 schedule(context)
             }
         }
     }
 
-    private fun show(base: Context, id: PrayerId, kind: AlarmKind) {
+    fun showQuietly(context: Context, id: PrayerId) = show(context, id, AlarmKind.START, silent = true)
+
+    private fun show(base: Context, id: PrayerId, kind: AlarmKind, silent: Boolean = false) {
         if (!canNotify(base)) return
         val context = base.inChosenLanguage()
         val end = base.store.tracker()!!.clock.window(id).end
@@ -94,6 +112,7 @@ object Reminders {
             .setContentText(if (nudge) context.getString(R.string.n_still_time) else context.getString(R.string.now_until, time))
             .setContentIntent(open)
             .setAutoCancel(true)
+            .setSilent(silent)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setTimeoutAfter(Duration.between(base.store.now(), end).toMillis().coerceAtLeast(1))
             .addAction(0, context.getString(R.string.i_prayed_x, name), prayed)

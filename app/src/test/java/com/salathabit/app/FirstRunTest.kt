@@ -69,7 +69,7 @@ class FirstRunTest {
         compose.onNodeWithText("Continue").performClick()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Cairo"))
         compose.onNodeWithText("Cairo").performClick()
-        compose.onNodeWithText("Turn on reminders").performScrollTo().performClick()
+        compose.onNodeWithText("Notifications only").performScrollTo().performClick()
         compose.waitForIdle()
     }
 
