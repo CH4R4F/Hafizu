@@ -19,7 +19,7 @@ fun PageMotion(stack: List<String>, content: @Composable (String) -> Unit) {
     AnimatedContent(
         stack, contentKey = { it.last() }, label = "page",
         transitionSpec = {
-            val tabs = setOf("today", "times", "streak")
+            val tabs = setOf("today", "times", "streak", "settings")
             val side = when {
                 initialState.last() in tabs && targetState.last() in tabs -> 0
                 targetState.size < initialState.size -> -forward

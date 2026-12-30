@@ -16,6 +16,13 @@ class Tracker(val clock: PrayerClock, val log: PrayerLog, val now: Instant) {
     val current: PrayerId? = clock.current(now)
     val next: PrayerId = clock.next(now)
 
+    /** How much of the wait between the last adhan and the next one is left, from 1 to 0. */
+    val waitForNext: Float
+        get() {
+            val end = clock.start(next)
+            return Duration.between(now, end).toMillis().toFloat() / Duration.between(clock.start(clock.before(next)), end).toMillis()
+        }
+
     /** The current prayer, if it still has to be prayed. */
     val open: PrayerId? = current?.takeIf { isTracked(it) && log.entries[it]?.status == null }
 

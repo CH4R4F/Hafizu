@@ -113,7 +113,7 @@ private fun Recordings(s: Settings, store: Store) {
         Title(stringResource(if (r == Recording.FAJR) R.string.fajr_adhan else R.string.adhan_voice), Modifier.padding(top = 22.dp, bottom = 4.dp), 18)
         for (v in r.voices) Entry(v, stringResource(v.title), own == null && r.voice(s) == v, open = { Recording.open(c, v) }) {
             r.useIncluded(c)
-            store.updateSettings { it.copy(voice = if (r == Recording.FAJR) it.voice else v, ownAdhans = it.ownAdhans - r) }
+            store.updateSettings { r.choose(it, v) }
         }
         Entry(r, stringResource(R.string.choose_file), own != null, own, if (own != null) ({ r.open(c) }) else null) {
             changing = r

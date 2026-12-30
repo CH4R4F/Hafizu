@@ -184,7 +184,7 @@ fun TimesScreen(t: Tracker, nav: Nav) = TabPage("times", nav) {
                 Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                     T(stringResource(p.title), size = 21, weight = FontWeight.SemiBold, color = if (now) Color.White else Ink)
                     val sub = when {
-                        now -> stringResource(R.string.now_until, formatTime(c, w.end))
+                        now && cell == Cell.NOW -> stringResource(R.string.then_qada, formatTime(c, w.end))
                         t.now < w.start -> c.span(Duration.between(t.now, w.start), R.string.in_h, R.string.in_m)
                         else -> stringResource(cell.label())
                     }
@@ -256,12 +256,12 @@ private fun Bar(part: Float, color: Color, track: Color, height: Int, modifier: 
 }
 
 @Composable
-fun SettingsScreen(state: AppState, store: Store, nav: Nav) = Page {
+fun SettingsScreen(state: AppState, store: Store, nav: Nav) = TabPage("settings", nav) {
     val c = LocalContext.current
     val s = state.settings
     var picking by rememberSaveable { mutableStateOf<String?>(null) }
-    Band(stringResource(R.string.settings), onBack = nav::back)
-    Column(Modifier.padding(horizontal = 24.dp, vertical = 10.dp).navigationBarsPadding()) {
+    Band(stringResource(R.string.settings))
+    Column(Modifier.padding(horizontal = 24.dp, vertical = 10.dp)) {
         Setting(stringResource(R.string.language), LANGUAGES.first { it.first == c.languageTag }.second) { nav.go("language") }
         Setting(stringResource(R.string.location), stringResource(CITIES.find { it.name == s.city }?.title ?: R.string.my_location)) { nav.go("location") }
         Setting(stringResource(R.string.method), stringResource(s.method.title)) { picking = "method" }

@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
@@ -76,6 +77,29 @@ class ScreensTest {
         show("today", sample().mark(PrayerId(day, Prayer.ASR), Status.ON_TIME)); shot("05-today-prayed")
         compose.onAllNodesWithText("I prayed", substring = true).assertCountEquals(0)
     }
+    /** The big number is only ever the wait for the next adhan. When the current prayer becomes qada is said in words. */
+    @Test fun todayTellsTheNextAdhanFromTheEndOfThisPrayer() {
+        val c = RuntimeEnvironment.getApplication()
+        show("today", sample().mark(PrayerId(day, Prayer.FAJR), null), 5, 30) // Fajr ends at sunrise, long before the adhan of Dhuhr.
+        shot("06-today-fajr")
+        val sunrise = clock.window(PrayerId(day, Prayer.FAJR)).end
+        val dhuhr = clock.start(PrayerId(day, Prayer.DHUHR))
+        compose.onNodeWithContentDescription(c.span(java.time.Duration.between(at(5, 30), dhuhr), R.string.in_h, R.string.in_m)).assertIsDisplayed()
+        compose.onNodeWithText("Adhan at ${formatTime(c, dhuhr)}").assertIsDisplayed()
+        compose.onNodeWithText("On time until ${formatTime(c, sunrise)}, then qada").assertIsDisplayed()
+    }
+    @Test fun countdownIsPaddedAndNeverNegative() {
+        val c = RuntimeEnvironment.getApplication()
+        assertEquals("2:08:09", c.countdown(java.time.Duration.ofSeconds(2 * 3600 + 8 * 60 + 9)))
+        assertEquals("0:00:01", c.countdown(java.time.Duration.ofMillis(10)))
+        assertEquals("0:00:00", c.countdown(java.time.Duration.ofSeconds(-5)))
+    }
+    @Test fun settingsIsATab() {
+        var went = emptyList<String>()
+        compose.setContent { SalatTheme { Screen("today", Nav({ listOf("today") }, { went = it }), store, AppState(settings, sample()), Tracker(clock, sample(), at(15))) } }
+        compose.onNodeWithText("Settings").performClick()
+        assertEquals(listOf("today", "settings"), went)
+    }
     @Test fun prayed() { show("prayed:$day/ASR", sample().mark(PrayerId(day, Prayer.ASR), Status.ON_TIME)); shot("06-prayed") }
     @Test fun times() { show("times"); shot("07-times") }
     @Test fun checkIn() { show("checkin:$day/ASR", h = 17, m = 30); shot("08-checkin") }
@@ -88,7 +112,7 @@ class ScreensTest {
     @Test fun settings() { show("settings"); shot("15-settings") }
     @Test fun qibla() { show("qibla"); shot("16-qibla") }
 
-    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun todayArabic() { show("today"); shot("20-today-ar") }
+    @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun todayArabic() { show("today"); shot("20-today-ar"); assertNoLatinText() }
     @Test @Config(qualifiers = "ar-ldrtl-w390dp-h844dp-xhdpi") fun streakArabic() { show("streak"); shot("21-streak-ar") }
     @Test @Config(qualifiers = "ur-ldrtl-w390dp-h844dp-xhdpi") fun todayUrdu() { show("today"); shot("22-today-ur") }
     @Test @Config(qualifiers = "bn-w390dp-h844dp-xhdpi") fun todayBengali() { show("today"); shot("23-today-bn") }

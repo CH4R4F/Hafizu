@@ -9,14 +9,13 @@
     <string name="tab_today">اليوم</string>
     <string name="tab_times">المواقيت</string>
     <string name="tab_streak">التتابع</string>
-    <string name="left_h">بقي %1$s س %2$s د</string>
-    <string name="left_m">بقي %1$s د</string>
     <string name="in_h">بعد %1$s س %2$s د</string>
     <string name="in_m">بعد %1$s د</string>
-    <string name="until">حتى %1$s</string>
     <string name="now_until">الآن، حتى %1$s</string>
     <string name="next_prayer">الصلاة القادمة</string>
-    <string name="starts_at">تبدأ %1$s</string>
+    <string name="adhan_at">الأذان %1$s</string>
+    <string name="time_for">الآن وقت %1$s</string>
+    <string name="then_qada">في وقتها حتى %1$s، ثم تصبح قضاءً</string>
     <string name="streak_start">يبدأ تتابعك بصلاة %1$s</string>
     <string name="pray_to_reach">صلِّ %1$s لتصبح %2$s</string>
     <string name="prayed_rest">أنت على الموعد. طاب يومك.</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">أذان الفجر</string>
     <string name="choose_file">اختيار ملف صوتي</string>
     <string name="not_audio">تعذّر استخدام هذا الملف. اختر ملفًا صوتيًا آخر أصغر من ٤٠ ميغابايت.</string>
-    <string name="adhan_credits">الأذان بصوت Aaqib Azeez ‏(CC0 1.0). أذان الفجر من المركز الإسلامي في مالمو Islamic Center Malmö ‏(CC BY 3.0)، مختصر. بقية التسجيلات من AlAdhan.com، وحقوقها لأصحابها المؤذنين.</string>
+    <string name="adhan_credits">الأذان بصوت Aaqib Azeez ‏(CC0 1.0). بقية التسجيلات من AlAdhan.com، وحقوقها لأصحابها المؤذنين.</string>
     <string name="v_alafasy_1">مشاري العفاسي ١</string>
     <string name="v_alafasy_2">مشاري العفاسي ٢</string>
     <string name="v_alafasy_3">مشاري العفاسي ٣</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">منصور الزهراني</string>
     <string name="v_ozcan">الحافظ مصطفى أوزجان</string>
     <string name="v_azeez">عاقب عزيز (قصير)</string>
-    <string name="v_malmo">المركز الإسلامي في مالمو</string>
+    <string name="v_alafasy">مشاري العفاسي</string>
     <string name="save_copy">حفظ نسخة من صلواتي</string>
     <string name="save_copy_body">ملف تحتفظ به أو تنقله إلى هاتف آخر.</string>
     <string name="restore_copy">استعادة نسخة</string>

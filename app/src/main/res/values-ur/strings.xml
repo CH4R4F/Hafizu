@@ -9,14 +9,13 @@
     <string name="tab_today">آج</string>
     <string name="tab_times">اوقات</string>
     <string name="tab_streak">تسلسل</string>
-    <string name="left_h">%1$s گھنٹے %2$s منٹ باقی</string>
-    <string name="left_m">%1$s منٹ باقی</string>
     <string name="in_h">%1$s گھنٹے %2$s منٹ میں</string>
     <string name="in_m">%1$s منٹ میں</string>
-    <string name="until">%1$s تک</string>
     <string name="now_until">ابھی، %1$s تک</string>
     <string name="next_prayer">اگلی نماز</string>
-    <string name="starts_at">آغاز %1$s</string>
+    <string name="adhan_at">اذان %1$s</string>
+    <string name="time_for">%1$s کا وقت ہے</string>
+    <string name="then_qada">%1$s تک وقت پر، اس کے بعد قضا</string>
     <string name="streak_start">آپ کا تسلسل %1$s سے شروع ہوتا ہے</string>
     <string name="pray_to_reach">%1$s پڑھیں اور %2$s تک پہنچیں</string>
     <string name="prayed_rest">آپ وقت پر ہیں۔ دن اچھا گزرے۔</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">اذانِ فجر</string>
     <string name="choose_file">آڈیو فائل منتخب کریں</string>
     <string name="not_audio">یہ فائل استعمال نہیں ہو سکی۔ 40 ایم بی سے چھوٹی کوئی اور آڈیو فائل منتخب کریں۔</string>
-    <string name="adhan_credits">اذان: Aaqib Azeez ‏(CC0 1.0)۔ اذانِ فجر: Islamic Center Malmö ‏(CC BY 3.0)، مختصر کی گئی۔ باقی اذانیں AlAdhan.com سے، حقوق مؤذنوں کے ہیں۔</string>
+    <string name="adhan_credits">اذان: Aaqib Azeez ‏(CC0 1.0)۔ باقی اذانیں AlAdhan.com سے، حقوق مؤذنوں کے ہیں۔</string>
     <string name="v_alafasy_1">مشاری العفاسی 1</string>
     <string name="v_alafasy_2">مشاری العفاسی 2</string>
     <string name="v_alafasy_3">مشاری العفاسی 3</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">منصور الزہرانی</string>
     <string name="v_ozcan">حافظ مصطفیٰ اوزجان</string>
     <string name="v_azeez">عاقب عزیز (مختصر)</string>
-    <string name="v_malmo">اسلامی مرکز مالمو</string>
+    <string name="v_alafasy">مشاری العفاسی</string>
     <string name="save_copy">میری نمازوں کی نقل محفوظ کریں</string>
     <string name="save_copy_body">رکھنے یا دوسرے فون پر لے جانے کے لیے ایک فائل۔</string>
     <string name="restore_copy">نقل بحال کریں</string>

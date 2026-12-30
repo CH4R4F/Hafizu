@@ -9,14 +9,13 @@
     <string name="tab_today">Hari ini</string>
     <string name="tab_times">Waktu</string>
     <string name="tab_streak">Rentetan</string>
-    <string name="left_h">Tinggal %1$s jam %2$s minit</string>
-    <string name="left_m">Tinggal %1$s minit</string>
     <string name="in_h">%1$s jam %2$s minit lagi</string>
     <string name="in_m">%1$s minit lagi</string>
-    <string name="until">hingga %1$s</string>
     <string name="now_until">Sekarang, hingga %1$s</string>
     <string name="next_prayer">Solat seterusnya</string>
-    <string name="starts_at">Bermula %1$s</string>
+    <string name="adhan_at">Azan pada %1$s</string>
+    <string name="time_for">Sekarang waktu %1$s</string>
+    <string name="then_qada">Tepat waktu hingga %1$s, selepas itu qada</string>
     <string name="streak_start">Rentetan anda bermula dengan %1$s</string>
     <string name="pray_to_reach">Solat %1$s untuk mencapai %2$s</string>
     <string name="prayed_rest">Semuanya sudah direkod. Selamat beraktiviti.</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">Azan Subuh</string>
     <string name="choose_file">Pilih fail audio</string>
     <string name="not_audio">Fail ini tidak dapat digunakan. Pilih fail audio lain di bawah 40 MB.</string>
-    <string name="adhan_credits">Azan oleh Aaqib Azeez (CC0 1.0). Azan Subuh oleh Islamic Center Malmö (CC BY 3.0), dipendekkan. Azan lain daripada AlAdhan.com. Hak cipta milik para muazin.</string>
+    <string name="adhan_credits">Azan oleh Aaqib Azeez (CC0 1.0). Azan lain daripada AlAdhan.com. Hak cipta milik para muazin.</string>
     <string name="v_alafasy_1">Mishary Alafasy 1</string>
     <string name="v_alafasy_2">Mishary Alafasy 2</string>
     <string name="v_alafasy_3">Mishary Alafasy 3</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">Mansour al-Zahrani</string>
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (ringkas)</string>
-    <string name="v_malmo">Islamic Center Malmö</string>
+    <string name="v_alafasy">Mishary Alafasy</string>
     <string name="save_copy">Simpan salinan solat saya</string>
     <string name="save_copy_body">Fail untuk disimpan atau dipindahkan ke telefon lain.</string>
     <string name="restore_copy">Pulihkan salinan</string>
