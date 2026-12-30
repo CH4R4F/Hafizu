@@ -5,6 +5,22 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-30
+
+### Added
+
+- A countdown to the next adhan on Today, in hours, minutes and seconds.
+- Two Fajr adhans, by Mishary Alafasy and Mansour al-Zahrani.
+- Settings has its own tab.
+
+### Changed
+
+- Today and Times say until when the current prayer is on time and that it is qada after that, apart from the countdown.
+
+### Removed
+
+- The Fajr recording made inside the mosque in Malmö.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

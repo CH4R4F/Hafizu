@@ -9,7 +9,7 @@
 A free, open source Android app that helps Muslims build and keep the habit of salat.
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Today: the current prayer inside an arch">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Today: the countdown to the next adhan inside an arch">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="The adhan over the lock screen">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="The streak">
   <img src="fastlane/metadata/android/ar/images/phoneScreenshots/1.png" width="24%" alt="Today in Arabic">
@@ -60,7 +60,7 @@ version, and `main` always holds the released one.
 - Quran text and translations: [quran-json](https://www.npmjs.com/package/quran-json); Malay (Abdullah Muhammad Basmeih)
   from [quran-api](https://github.com/fawazahmed0/quran-api)
 - Hadith: [hadith-api](https://github.com/fawazahmed0/hadith-api)
-- Adhan: famous muezzins from AlAdhan.com, Aaqib Azeez (CC0 1.0), and Islamic Center Malmö for Fajr (CC BY 3.0, shortened). Terms in `docs/licenses/adhan.md`; the files from AlAdhan are not under an open licence
+- Adhan: famous muezzins from AlAdhan.com and Aaqib Azeez (CC0 1.0). Terms in `docs/licenses/adhan.md`; the files from AlAdhan are not under an open licence
 - Fonts: Readex Pro and Amiri Quran, under the SIL Open Font License (`docs/licenses`)
 
 ## Licence

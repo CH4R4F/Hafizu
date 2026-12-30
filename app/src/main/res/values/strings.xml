@@ -9,14 +9,13 @@
     <string name="tab_today">Today</string>
     <string name="tab_times">Times</string>
     <string name="tab_streak">Streak</string>
-    <string name="left_h">%1$s h %2$s min left</string>
-    <string name="left_m">%1$s min left</string>
     <string name="in_h">In %1$s h %2$s min</string>
     <string name="in_m">In %1$s min</string>
-    <string name="until">until %1$s</string>
     <string name="now_until">Now, until %1$s</string>
     <string name="next_prayer">Next prayer</string>
-    <string name="starts_at">Starts at %1$s</string>
+    <string name="adhan_at">Adhan at %1$s</string>
+    <string name="time_for">It’s time for %1$s</string>
+    <string name="then_qada">On time until %1$s, then qada</string>
     <string name="streak_start">Your streak starts with %1$s</string>
     <string name="pray_to_reach">Pray %1$s to make it %2$s</string>
     <string name="prayed_rest">You’re up to date. Enjoy your day.</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">Fajr adhan</string>
     <string name="choose_file">Choose an audio file</string>
     <string name="not_audio">This file could not be used. Choose another audio file under 40 MB.</string>
-    <string name="adhan_credits">Adhan by Aaqib Azeez (CC0 1.0). Fajr adhan by Islamic Center Malmö (CC BY 3.0), shortened. Other adhans shared by AlAdhan.com. Rights belong to the muezzins.</string>
+    <string name="adhan_credits">Adhan by Aaqib Azeez (CC0 1.0). Other adhans shared by AlAdhan.com. Rights belong to the muezzins.</string>
     <string name="v_alafasy_1">Mishary Alafasy 1</string>
     <string name="v_alafasy_2">Mishary Alafasy 2</string>
     <string name="v_alafasy_3">Mishary Alafasy 3</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">Mansour al-Zahrani</string>
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (short)</string>
-    <string name="v_malmo">Islamic Center Malmö</string>
+    <string name="v_alafasy">Mishary Alafasy</string>
     <string name="save_copy">Save a copy of my prayers</string>
     <string name="save_copy_body">A file to keep, or to move to another phone.</string>
     <string name="restore_copy">Restore a copy</string>

@@ -116,6 +116,19 @@ class CoreTest {
         assertEquals(136.1, clock.qiblaBearing(), 0.5)
     }
 
+    @Test fun `the wait for the next adhan runs from the last adhan, not from the end of a prayer`() {
+        val day = java.time.LocalDate.of(2026, 12, 20)
+        val fajr = PrayerId(day, Prayer.FAJR)
+        assertEquals(PrayerId(day.minusDays(1), Prayer.ISHA), clock.before(fajr))
+        assertEquals(fajr, clock.before(PrayerId(day, Prayer.DHUHR)))
+        fun wait(at: java.time.Instant) = Tracker(clock, PrayerLog(at), at).waitForNext
+        val start = clock.start(fajr)
+        val dhuhr = clock.start(PrayerId(day, Prayer.DHUHR))
+        assertEquals(1f, wait(start), .001f)
+        assertEquals(.5f, wait(start.plus(java.time.Duration.between(start, dhuhr).dividedBy(2))), .001f) // After sunrise.
+        assertEquals(1f, wait(dhuhr), .001f)
+    }
+
     @Test fun restoringACopyNeverLosesAPrayer() {
         val day = java.time.LocalDate.of(2026, 12, 20)
         val t = java.time.Instant.parse("2026-12-20T00:00:00Z")

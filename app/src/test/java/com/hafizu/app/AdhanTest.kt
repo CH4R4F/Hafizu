@@ -151,9 +151,10 @@ class AdhanTest {
 
     @Test fun everyRecordingOpensAndFajrKeepsItsOwn() {
         for (v in Voice.entries) assertNotNull(v.name, Recording.open(app, v)?.also { it.release() })
-        app.store.updateSettings { it.copy(voice = Voice.OZCAN) }
+        assertEquals(Voice.ALAFASY_FAJR, Recording.FAJR.voice(app.store.state.value.settings))
+        app.store.updateSettings { Recording.FAJR.choose(it.copy(voice = Voice.OZCAN), Voice.ZAHRANI_FAJR) }
         val s = Store(app).state.value.settings
         assertEquals(Voice.OZCAN, Recording.of(Prayer.ISHA).voice(s))
-        assertEquals(Voice.MALMO, Recording.of(Prayer.FAJR).voice(s))
+        assertEquals(Voice.ZAHRANI_FAJR, Recording.of(Prayer.FAJR).voice(s))
     }
 }
