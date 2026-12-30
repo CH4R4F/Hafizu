@@ -116,6 +116,10 @@ class PrayerClock(
 
     fun next(now: Instant): PrayerId = around(now).first { start(it) > now }
 
+    /** The prayer that comes just before this one. */
+    fun before(id: PrayerId): PrayerId =
+        if (id.prayer == Prayer.FAJR) PrayerId(id.date.minusDays(1), Prayer.ISHA) else id.copy(prayer = Prayer.entries[id.prayer.ordinal - 1])
+
     fun today(now: Instant): LocalDate = now.atZone(zone).toLocalDate()
 
     private fun around(now: Instant): Sequence<PrayerId> = sequence {

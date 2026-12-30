@@ -9,14 +9,13 @@
     <string name="tab_today">Hari ini</string>
     <string name="tab_times">Jadwal</string>
     <string name="tab_streak">Rangkaian</string>
-    <string name="left_h">Sisa %1$s jam %2$s menit</string>
-    <string name="left_m">Sisa %1$s menit</string>
     <string name="in_h">%1$s jam %2$s menit lagi</string>
     <string name="in_m">%1$s menit lagi</string>
-    <string name="until">sampai %1$s</string>
     <string name="now_until">Sekarang, sampai %1$s</string>
     <string name="next_prayer">Salat berikutnya</string>
-    <string name="starts_at">Mulai %1$s</string>
+    <string name="adhan_at">Azan pukul %1$s</string>
+    <string name="time_for">Sekarang waktu %1$s</string>
+    <string name="then_qada">Tepat waktu sampai %1$s, setelah itu qada</string>
     <string name="streak_start">Rangkaianmu dimulai dengan %1$s</string>
     <string name="pray_to_reach">Salat %1$s untuk mencapai %2$s</string>
     <string name="prayed_rest">Semua sudah tercatat. Selamat beraktivitas.</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">Azan Subuh</string>
     <string name="choose_file">Pilih berkas audio</string>
     <string name="not_audio">Berkas ini tidak dapat digunakan. Pilih berkas audio lain di bawah 40 MB.</string>
-    <string name="adhan_credits">Azan oleh Aaqib Azeez (CC0 1.0). Azan Subuh oleh Islamic Center Malmö (CC BY 3.0), dipersingkat. Azan lainnya dari AlAdhan.com. Hak cipta milik para muazin.</string>
+    <string name="adhan_credits">Azan oleh Aaqib Azeez (CC0 1.0). Azan lainnya dari AlAdhan.com. Hak cipta milik para muazin.</string>
     <string name="v_alafasy_1">Misyari Al-Afasy 1</string>
     <string name="v_alafasy_2">Misyari Al-Afasy 2</string>
     <string name="v_alafasy_3">Misyari Al-Afasy 3</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">Mansur Az-Zahrani</string>
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (singkat)</string>
-    <string name="v_malmo">Islamic Center Malmö</string>
+    <string name="v_alafasy">Misyari Al-Afasy</string>
     <string name="save_copy">Simpan salinan salatku</string>
     <string name="save_copy_body">Berkas untuk disimpan atau dipindahkan ke ponsel lain.</string>
     <string name="restore_copy">Pulihkan salinan</string>

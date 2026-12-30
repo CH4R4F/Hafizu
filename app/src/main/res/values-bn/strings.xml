@@ -9,14 +9,13 @@
     <string name="tab_today">আজ</string>
     <string name="tab_times">সময়</string>
     <string name="tab_streak">ধারা</string>
-    <string name="left_h">%1$s ঘণ্টা %2$s মিনিট বাকি</string>
-    <string name="left_m">%1$s মিনিট বাকি</string>
     <string name="in_h">%1$s ঘণ্টা %2$s মিনিট পরে</string>
     <string name="in_m">%1$s মিনিট পরে</string>
-    <string name="until">%1$s পর্যন্ত</string>
     <string name="now_until">এখন, %1$s পর্যন্ত</string>
     <string name="next_prayer">পরবর্তী নামাজ</string>
-    <string name="starts_at">শুরু %1$s</string>
+    <string name="adhan_at">আজান %1$s</string>
+    <string name="time_for">এখন %1$s-এর সময়</string>
+    <string name="then_qada">%1$s পর্যন্ত সময়মতো, এরপর কাযা</string>
     <string name="streak_start">আপনার ধারা শুরু হবে %1$s দিয়ে</string>
     <string name="pray_to_reach">%1$s পড়ুন, হবে %2$s</string>
     <string name="prayed_rest">সব ঠিক আছে। দিনটি ভালো কাটুক।</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">ফজরের আজান</string>
     <string name="choose_file">অডিও ফাইল বেছে নিন</string>
     <string name="not_audio">এই ফাইলটি ব্যবহার করা যায়নি। ৪০ এমবির কম অন্য অডিও ফাইল বেছে নিন।</string>
-    <string name="adhan_credits">আজান: Aaqib Azeez (CC0 1.0)। ফজরের আজান: Islamic Center Malmö (CC BY 3.0), সংক্ষিপ্ত করা হয়েছে। অন্যান্য আজান AlAdhan.com থেকে। স্বত্ব মুয়াজ্জিনদের।</string>
+    <string name="adhan_credits">আজান: Aaqib Azeez (CC0 1.0)। অন্যান্য আজান AlAdhan.com থেকে। স্বত্ব মুয়াজ্জিনদের।</string>
     <string name="v_alafasy_1">মিশারি আল-আফাসি ১</string>
     <string name="v_alafasy_2">মিশারি আল-আফাসি ২</string>
     <string name="v_alafasy_3">মিশারি আল-আফাসি ৩</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">মানসুর আয-যাহরানি</string>
     <string name="v_ozcan">হাফিজ মুস্তাফা ওজজান</string>
     <string name="v_azeez">আকিব আজিজ (সংক্ষিপ্ত)</string>
-    <string name="v_malmo">ইসলামিক সেন্টার মালমো</string>
+    <string name="v_alafasy">মিশারি আল-আফাসি</string>
     <string name="save_copy">আমার নামাজের একটি কপি সংরক্ষণ করুন</string>
     <string name="save_copy_body">রেখে দেওয়ার বা অন্য ফোনে নেওয়ার জন্য একটি ফাইল।</string>
     <string name="restore_copy">কপি ফিরিয়ে আনুন</string>

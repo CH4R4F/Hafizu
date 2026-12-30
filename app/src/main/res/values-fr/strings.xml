@@ -9,14 +9,13 @@
     <string name="tab_today">Aujourd’hui</string>
     <string name="tab_times">Horaires</string>
     <string name="tab_streak">Série</string>
-    <string name="left_h">Encore %1$s h %2$s min</string>
-    <string name="left_m">Encore %1$s min</string>
     <string name="in_h">Dans %1$s h %2$s min</string>
     <string name="in_m">Dans %1$s min</string>
-    <string name="until">jusqu’à %1$s</string>
     <string name="now_until">En cours, jusqu’à %1$s</string>
     <string name="next_prayer">Prochaine prière</string>
-    <string name="starts_at">Début à %1$s</string>
+    <string name="adhan_at">Adhan à %1$s</string>
+    <string name="time_for">C’est l’heure : %1$s</string>
+    <string name="then_qada">À l’heure jusqu’à %1$s, puis à rattraper</string>
     <string name="streak_start">Votre série commence avec %1$s</string>
     <string name="pray_to_reach">Priez %1$s pour passer à %2$s</string>
     <string name="prayed_rest">Vous êtes à jour. Belle journée.</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">Adhan du Fajr</string>
     <string name="choose_file">Choisir un fichier audio</string>
     <string name="not_audio">Ce fichier n’a pas pu être utilisé. Choisissez un autre fichier audio de moins de 40 Mo.</string>
-    <string name="adhan_credits">Adhan par Aaqib Azeez (CC0 1.0). Adhan du Fajr par Islamic Center Malmö (CC BY 3.0), raccourci. Autres adhans fournis par AlAdhan.com. Les droits appartiennent aux muezzins.</string>
+    <string name="adhan_credits">Adhan par Aaqib Azeez (CC0 1.0). Autres adhans fournis par AlAdhan.com. Les droits appartiennent aux muezzins.</string>
     <string name="v_alafasy_1">Mishary Alafasy 1</string>
     <string name="v_alafasy_2">Mishary Alafasy 2</string>
     <string name="v_alafasy_3">Mishary Alafasy 3</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">Mansour al-Zahrani</string>
     <string name="v_ozcan">Hafiz Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (court)</string>
-    <string name="v_malmo">Centre islamique de Malmö</string>
+    <string name="v_alafasy">Mishary Alafasy</string>
     <string name="save_copy">Enregistrer une copie de mes prières</string>
     <string name="save_copy_body">Un fichier à garder ou à transférer sur un autre téléphone.</string>
     <string name="restore_copy">Restaurer une copie</string>

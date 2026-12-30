@@ -21,8 +21,9 @@ enum class Voice(@param:StringRes val title: Int, @param:RawRes val sound: Int, 
     OZCAN(R.string.v_ozcan, R.raw.adhan_ozcan),
     AZEEZ(R.string.v_azeez, R.raw.adhan_azeez),
 
-    /** The only one with "prayer is better than sleep". */
-    MALMO(R.string.v_malmo, R.raw.adhan_fajr, forFajr = true),
+    // These have "prayer is better than sleep".
+    ALAFASY_FAJR(R.string.v_alafasy, R.raw.adhan_fajr_alafasy, forFajr = true),
+    ZAHRANI_FAJR(R.string.v_zahrani, R.raw.adhan_fajr_zahrani, forFajr = true),
 }
 
 /**
@@ -35,7 +36,9 @@ enum class Recording(@param:StringRes val title: Int) {
 
     val voices get() = Voice.entries.filter { it.forFajr == (this == FAJR) }
 
-    fun voice(s: Settings) = if (this == FAJR) Voice.MALMO else s.voice
+    fun voice(s: Settings) = if (this == FAJR) s.fajrVoice else s.voice
+
+    fun choose(s: Settings, v: Voice) = (if (this == FAJR) s.copy(fajrVoice = v) else s.copy(voice = v)).copy(ownAdhans = s.ownAdhans - this)
 
     private fun own(c: Context) = File(c.filesDir, "adhan-$name")
 

@@ -9,14 +9,13 @@
     <string name="tab_today">Bugün</string>
     <string name="tab_times">Vakitler</string>
     <string name="tab_streak">Seri</string>
-    <string name="left_h">%1$s sa %2$s dk kaldı</string>
-    <string name="left_m">%1$s dk kaldı</string>
     <string name="in_h">%1$s sa %2$s dk sonra</string>
     <string name="in_m">%1$s dk sonra</string>
-    <string name="until">%1$s vaktine kadar</string>
     <string name="now_until">Şimdi, bitiş %1$s</string>
     <string name="next_prayer">Sıradaki namaz</string>
-    <string name="starts_at">Başlangıç %1$s</string>
+    <string name="adhan_at">Ezan %1$s</string>
+    <string name="time_for">%1$s vakti</string>
+    <string name="then_qada">%1$s saatine kadar vaktinde, sonra kaza</string>
     <string name="streak_start">Serin %1$s ile başlıyor</string>
     <string name="pray_to_reach">%1$s namazını kıl, %2$s olsun</string>
     <string name="prayed_rest">Her şey tamam. Günün güzel geçsin.</string>
@@ -214,7 +213,7 @@
     <string name="fajr_adhan">Sabah ezanı</string>
     <string name="choose_file">Ses dosyası seç</string>
     <string name="not_audio">Bu dosya kullanılamadı. 40 MB\'tan küçük başka bir ses dosyası seç.</string>
-    <string name="adhan_credits">Ezan: Aaqib Azeez (CC0 1.0). Sabah ezanı: Islamic Center Malmö (CC BY 3.0), kısaltıldı. Diğer ezanlar AlAdhan.com kaynaklıdır, hakları müezzinlere aittir.</string>
+    <string name="adhan_credits">Ezan: Aaqib Azeez (CC0 1.0). Diğer ezanlar AlAdhan.com kaynaklıdır, hakları müezzinlere aittir.</string>
     <string name="v_alafasy_1">Mişari el-Afasi 1</string>
     <string name="v_alafasy_2">Mişari el-Afasi 2</string>
     <string name="v_alafasy_3">Mişari el-Afasi 3</string>
@@ -222,7 +221,7 @@
     <string name="v_zahrani">Mansur ez-Zehrani</string>
     <string name="v_ozcan">Hafız Mustafa Özcan</string>
     <string name="v_azeez">Aaqib Azeez (kısa)</string>
-    <string name="v_malmo">Malmö İslam Merkezi</string>
+    <string name="v_alafasy">Mişari el-Afasi</string>
     <string name="save_copy">Namazlarımın bir kopyasını kaydet</string>
     <string name="save_copy_body">Saklamak ya da başka bir telefona taşımak için bir dosya.</string>
     <string name="restore_copy">Bir kopyayı geri yükle</string>

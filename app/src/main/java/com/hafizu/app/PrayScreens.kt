@@ -2,6 +2,7 @@ package com.hafizu.app
 
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -18,16 +19,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.hafizu.core.*
 import java.time.Duration
+import java.time.Instant
+import kotlinx.coroutines.delay
 
 @Composable
 fun Tabs(on: String, nav: Nav) = NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
@@ -36,9 +50,17 @@ fun Tabs(on: String, nav: Nav) = NavigationBar(containerColor = Color.White, ton
         Triple("today", R.string.tab_today, R.drawable.ic_today),
         Triple("times", R.string.tab_times, R.drawable.ic_times),
         Triple("streak", R.string.tab_streak, R.drawable.ic_streak),
+        Triple("settings", R.string.settings, R.drawable.ic_settings),
     )) NavigationBarItem(
         on == route, { if (on != route) nav.tab(route) }, { Icon(painterResource(icon), null, Modifier.size(24.dp)) },
-        label = { T(stringResource(label), size = 13, weight = if (on == route) FontWeight.SemiBold else FontWeight.Normal) }, colors = colors,
+        colors = colors,
+        label = {
+            // Four names share the width of the screen, so they grow less than other text.
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.15f))) {
+                T(stringResource(label), size = 13, weight = if (on == route) FontWeight.SemiBold else FontWeight.Normal)
+            }
+        },
     )
 }
 
@@ -61,29 +83,20 @@ private fun streakText(n: Int) = pluralStringResource(R.plurals.streak, n, Local
 @Composable
 fun TodayScreen(state: AppState, t: Tracker, store: Store, nav: Nav) = TabPage("today", nav) {
     val c = LocalContext.current
-    val shown = t.open ?: t.next
-    val window = t.clock.window(shown)
-    val left = Duration.between(t.now, window.end)
-    val remaining = if (t.open != null) left.toMillis().toFloat() / Duration.between(window.start, window.end).toMillis() else 0f
-    Box(Modifier.fillMaxWidth().background(Green).lattice().arch(262.dp, 48.dp, 150.dp, grow(remaining))) {
-        IconAction(R.drawable.ic_settings, stringResource(R.string.settings), Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp)) { nav.go("settings") }
-        Column(Modifier.fillMaxWidth().heightIn(min = 350.dp).padding(start = 64.dp, end = 64.dp, top = 112.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (t.open == null) T(stringResource(R.string.next_prayer), size = 15, color = OnGreenSoft)
-            PrayerName(shown.prayer)
-            Spacer(Modifier.height(10.dp))
-            val (big, small) = if (t.open != null) {
-                c.span(left, R.string.left_h, R.string.left_m) to stringResource(R.string.until, formatTime(c, window.end))
-            } else {
-                c.span(Duration.between(t.now, window.start), R.string.in_h, R.string.in_m) to stringResource(R.string.starts_at, formatTime(c, window.start))
-            }
-            T(big, size = 19, weight = FontWeight.Medium, color = Color.White, align = TextAlign.Center)
-            T(small, size = 15, color = OnGreenSoft, align = TextAlign.Center)
+    // The arch only ever counts to the next adhan. How long the current prayer has left is said beside its button.
+    val adhan = t.clock.start(t.next)
+    Box(Modifier.fillMaxWidth().background(Green).lattice().arch(262.dp, 48.dp, 150.dp, grow(t.waitForNext))) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 350.dp).padding(start = 64.dp, end = 64.dp, top = 96.dp, bottom = 24.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+            T(stringResource(R.string.next_prayer), size = 15, color = OnGreenSoft)
+            PrayerName(t.next.prayer)
+            Countdown(t.now, adhan)
+            T(stringResource(R.string.adhan_at, formatTime(c, adhan)), size = 15, color = OnGreenSoft, align = TextAlign.Center)
         }
     }
     Column(Modifier.padding(horizontal = 24.dp, vertical = 14.dp)) {
         if (state.loadFailed) T(stringResource(R.string.load_failed), Modifier.padding(bottom = 12.dp), 15, FontWeight.Medium)
         val streak = t.log.streak
-        val name = stringResource(shown.prayer.title)
+        val name = stringResource((t.open ?: t.next).prayer.title)
         Title(if (streak == 0) stringResource(R.string.streak_start, name) else streakText(streak), size = 22)
         val open = t.open
         when {
@@ -93,13 +106,21 @@ fun TodayScreen(state: AppState, t: Tracker, store: Store, nav: Nav) = TabPage("
             }
             open != null -> {
                 if (streak > 0) T(stringResource(R.string.pray_to_reach, name, c.num(streak + 1)), Modifier.padding(top = 2.dp), 15, color = Muted)
+                val end = t.clock.window(open).end
+                Row(Modifier.padding(top = 12.dp).fillMaxWidth().clip(CardShape).background(Sage).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Star(Mark.OPEN, 32.dp)
+                    Column(Modifier.padding(start = 12.dp)) {
+                        T(stringResource(R.string.time_for, name), size = 16, weight = FontWeight.SemiBold)
+                        T(stringResource(R.string.then_qada, formatTime(c, end)), size = 14, color = Muted)
+                    }
+                }
                 MainButton(stringResource(R.string.i_prayed_x, name), Modifier.padding(top = 12.dp)) {
                     store.mark(open, Status.ON_TIME)
                     Reminders.clear(c)
                     nav.go("prayed:$open")
                 }
                 val snooze = t.now.plusSeconds(15 * 60)
-                if (state.settings.reminders && snooze < window.end) QuietButton(stringResource(R.string.remind_15), Modifier.fillMaxWidth()) {
+                if (state.settings.reminders && snooze < end) QuietButton(stringResource(R.string.remind_15), Modifier.fillMaxWidth()) {
                     val at = store.now().plusSeconds(15 * 60)
                     store.updateSettings { it.copy(snoozeAt = at) }
                     Toast.makeText(c, c.getString(R.string.reminder_set, formatTime(c, at)), Toast.LENGTH_SHORT).show()
@@ -134,6 +155,38 @@ fun TodayScreen(state: AppState, t: Tracker, store: Store, nav: Nav) = TabPage("
             }
         }
         QuoteCard(Quotes.ofDay(c, t.today), Modifier.padding(top = 10.dp))
+    }
+}
+
+/** Hours, minutes and seconds until [end], ticking while on screen. A screen reader hears it in words, to the minute. */
+@Composable
+private fun Countdown(now: Instant, end: Instant) {
+    val c = LocalContext.current
+    val began = remember(now) { SystemClock.elapsedRealtime() }
+    var passed by remember(now) { mutableLongStateOf(0) }
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(now, owner) {
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                passed = SystemClock.elapsedRealtime() - began
+                delay(1000 - passed % 1000)
+            }
+        }
+    }
+    val words = c.span(Duration.between(now, end), R.string.in_h, R.string.in_m)
+    val size = if (LocalDensity.current.fontScale > 1.3f) 28 else 42
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.merge(TextStyle(fontSize = size.sp, fontWeight = FontWeight.SemiBold))
+    val widths = (0..9).map { measurer.measure(c.num(it), style).size.width }
+    // Arabic digits differ too much in width to share one: a narrow zero would stand in a gap.
+    val digit = if (widths.min() * 2 < widths.max()) null else with(LocalDensity.current) { widths.max().toDp() }
+    // Other digits get the width of the widest one, so the numbers do not shift as they change. Time reads left to right in every language.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(Modifier.clearAndSetSemantics { contentDescription = words }) {
+            for (ch in c.countdown(Duration.between(now, end).minusMillis(passed))) {
+                Box(if (ch == ':' || digit == null) Modifier else Modifier.width(digit), Alignment.Center) { T("$ch", size = size, weight = FontWeight.SemiBold, color = Color.White) }
+            }
+        }
     }
 }
 

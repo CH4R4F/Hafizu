@@ -60,7 +60,14 @@ fun Context.shortDay(date: LocalDate): String = date(date, "EEEEEE")
 private fun Context.date(date: LocalDate, pattern: String): String =
     SimpleDateFormat(pattern, locale).format(Date.from(date.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant()))
 
-/** "2 h 8 min left", rounded up so it never says 0 while there is time. */
+/** "2:08:09", rounded up to the second, in the digits of the language. */
+fun Context.countdown(d: Duration): String {
+    val s = ((d.toMillis() + 999) / 1000).toInt().coerceAtLeast(0)
+    fun two(n: Int) = num(n / 10) + num(n % 10)
+    return "${num(s / 3600)}:${two(s / 60 % 60)}:${two(s % 60)}"
+}
+
+/** "In 2 h 8 min", rounded up so it never says 0 while there is time. */
 fun Context.span(d: Duration, @StringRes hours: Int, @StringRes minutes: Int): String {
     val total = ((d.seconds + 59) / 60).toInt().coerceAtLeast(0)
     return if (total >= 60) getString(hours, num(total / 60), num(total % 60)) else getString(minutes, num(total))
